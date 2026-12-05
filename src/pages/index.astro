@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Iowa AI Education · Coming soon">
+  <main>
+    <p class="eyebrow">Coming soon</p>
+    <h1>Iowa AI Education</h1>
+    <p class="lede">Our new site is on the way. Check back soon.</p>
+  </main>
+</Base>
+
+<style>
+  main {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+  }
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--navy);
+    background: var(--gold);
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    margin: 0 0 1rem;
+  }
+  h1 {
+    font-size: clamp(2.25rem, 8vw, 4rem);
+    line-height: 1.1;
+    margin: 0 0 1rem;
+    color: var(--navy);
+  }
+  .lede {
+    font-size: 1.15rem;
+    max-width: 32rem;
+    margin: 0;
+  }
+</style>
