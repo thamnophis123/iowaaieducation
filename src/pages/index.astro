@@ -95,10 +95,26 @@ const doors = [
 
   <section id="policymakers" class="audience">
     <h2>For policymakers and state government</h2>
-    <p>
-      A statewide picture of how AI is being used in Iowa schools, where the
-      policy gaps are, and what other states are doing.
+    <p class="statement">
+      Education is at the edge of its biggest change in generations, and how
+      Iowa handles it will matter for decades. Waiting feels safe, but students
+      and teachers are already using AI, mostly without training or guidance.
+      The real risk now is not acting. This site exists to help you move
+      thoughtfully: with evidence, with examples from across Iowa and other
+      states, and with the voices of the teachers and parents living it.
     </p>
+    <p class="source">
+      Nationally, about half of students (54%) and teachers (53%) used AI for
+      school in 2025, and over 80% of students said their teachers had not
+      explicitly taught them how to use it. Source:
+      <a href="https://www.rand.org/pubs/research_reports/RRA4180-1.html">RAND, September 30, 2025</a>.
+      These are national figures, not Iowa-specific.
+    </p>
+    <h3>What other states are doing</h3>
+    <ul class="links">
+      <li><a href="https://ballotpedia.org/AI_guidance_issued_by_state_departments_of_education">AI guidance issued by state departments of education (Ballotpedia)</a></li>
+      <li><a href="https://www.ecs.org/ai-in-education-state-policy-trends/">AI in education: state policy trends (Education Commission of the States)</a></li>
+    </ul>
     <a class="btn" href="/?role=policymaker#share" data-role="policymaker">Share what you're looking for</a>
   </section>
 
@@ -222,6 +238,10 @@ const doors = [
   .door-pitch { display: block; }
 
   .audience, .share { padding-block: 1.75rem; border-top: 1px solid #e3dfd3; }
+  .statement { font-size: 1.1rem; border-left: 4px solid var(--gold); padding-left: 1rem; }
+  .source { font-size: 0.95rem; color: #444; }
+  h3 { color: var(--navy); font-size: 1.1rem; margin: 1.25rem 0 0.5rem; }
+  .links { margin: 0 0 1rem; padding-left: 1.1rem; display: grid; gap: 0.4rem; }
   .topics { display: grid; gap: 0.5rem; margin: 1rem 0; }
   .topics li { padding-left: 1rem; border-left: 4px solid var(--gold); }
 
