@@ -1,0 +1,72 @@
+---
+interface Props {
+  variant?: 'bar' | 'footer';
+}
+const { variant = 'bar' } = Astro.props;
+---
+<form class={`newsletter ${variant}`} data-endpoint="https://iowaaieducation-forms.thamnophis.workers.dev/subscribe" data-success="Thanks for signing up!">
+  <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+  <p class="nl-title">Get Iowa AI Education updates by email</p>
+  <div class="nl-row">
+    <label class="nl-field">
+      <span class="sr">Email address</span>
+      <input type="email" name="email" placeholder="you@example.com" autocomplete="email" required />
+    </label>
+    <label class="nl-field">
+      <span class="sr">I am a</span>
+      <select name="role">
+        <option value="">I am a... (optional)</option>
+        <option value="parent">Parent</option>
+        <option value="teacher">Teacher</option>
+        <option value="district_admin">District administrator</option>
+        <option value="policymaker">State policymaker</option>
+        <option value="other">Other</option>
+      </select>
+    </label>
+    <button type="submit">Sign up</button>
+  </div>
+  <p class="form-status" role="status"></p>
+</form>
+
+<style>
+  .newsletter { padding: 0.75rem 1.25rem; }
+  .bar { background: var(--navy); color: #fff; }
+  .footer { background: #eef1f6; color: var(--ink); margin-top: 2rem; }
+  .hp { position: absolute; left: -9999px; }
+  .form-status { max-width: 44rem; margin: 0.4rem auto 0; font-weight: 600; min-height: 1.2rem; }
+  .nl-title { margin: 0 auto 0.5rem; max-width: 44rem; font-weight: 600; }
+  .nl-row {
+    max-width: 44rem;
+    margin: 0 auto;
+    display: grid;
+    gap: 0.5rem;
+  }
+  input, select, button {
+    font: inherit;
+    min-height: 44px;
+    border-radius: 0.5rem;
+    border: 1px solid #9a957f;
+    padding: 0.5rem 0.75rem;
+    width: 100%;
+  }
+  button {
+    background: var(--gold);
+    color: var(--navy);
+    font-weight: 700;
+    border: 0;
+    cursor: pointer;
+  }
+  .footer button { background: var(--navy); color: #fff; }
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  @media (min-width: 40rem) {
+    .nl-row { grid-template-columns: 2fr 1.4fr auto; }
+    button { width: auto; }
+  }
+</style>

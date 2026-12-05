@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import ShareForm from '../components/ShareForm.astro';
+---
+<Base
+  title="For teachers · Iowa AI Education"
+  description="See what's working in Iowa classrooms, what isn't, and share what you've learned."
+>
+  <main class="wrap">
+    <header class="hero">
+      <p class="eyebrow">For teachers</p>
+      <h1>What's working in Iowa classrooms?</h1>
+      <p class="lede">
+        See what's working, what isn't, and share what you've learned so other
+        teachers can benefit.
+      </p>
+    </header>
+
+    <section class="block">
+      <h2>Stories from Iowa teachers</h2>
+      <p class="note">
+        Nothing posted yet. Submissions are reviewed before they appear here,
+        and names are never shown without permission.
+      </p>
+    </section>
+
+    <section class="block">
+      <h2>Training and resources</h2>
+      <p class="note">In progress: AI training and classroom resources for Iowa teachers.</p>
+    </section>
+
+    <ShareForm
+      role="teacher"
+      heading="Share what you've seen"
+      intro="What are you trying with AI in your classroom? What's working, and what isn't?"
+    />
+  </main>
+</Base>
