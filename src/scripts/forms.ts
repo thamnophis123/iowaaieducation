@@ -24,7 +24,7 @@ document.querySelectorAll<HTMLFormElement>('form[data-endpoint]').forEach((form)
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok) {
         form.reset();
-        form.querySelector<HTMLElement>('#email-field')?.setAttribute('hidden', '');
+        form.querySelector<HTMLElement>('#email-field, [data-email-field]')?.setAttribute('hidden', '');
         if (status) status.textContent = form.dataset.success ?? 'Thank you!';
       } else if (status) {
         status.textContent = data.error ?? 'Something went wrong. Please try again.';
