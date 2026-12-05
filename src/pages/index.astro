@@ -1,28 +1,172 @@
 ---
 import Base from '../layouts/Base.astro';
+
+const doors = [
+  {
+    id: 'parents',
+    role: 'parent',
+    label: "I'm a parent",
+    pitch:
+      "Practical ways to use AI to support your child's learning at home, and honest answers to the worries you've seen online, including whether AI makes kids less capable.",
+  },
+  {
+    id: 'teachers',
+    role: 'teacher',
+    label: "I'm a teacher",
+    pitch: "See what's working in Iowa classrooms, and share what you've learned.",
+  },
+  {
+    id: 'administrators',
+    role: 'administrator',
+    label: "I'm an administrator or policymaker",
+    pitch: 'Policy examples, evidence, and what other Iowa districts are trying.',
+  },
+];
 ---
-<Base title="Iowa AI Education · Coming soon">
-  <main>
-    <p class="eyebrow">Coming soon</p>
-    <h1>Iowa AI Education</h1>
-    <p class="lede">Our new site is on the way. Check back soon.</p>
-  </main>
+<Base
+  title="Iowa AI Education"
+  description="A place for Iowa parents, teachers, and administrators to learn about AI in education and share what is working and what is not."
+>
+  <header class="hero">
+    <p class="eyebrow">Iowa AI Education</p>
+    <h1>AI is in Iowa classrooms. Let's learn from each other.</h1>
+    <p class="lede">
+      This site is for Iowa parents, teachers, and school leaders who want clear
+      information about AI in education, and a place to share what is working
+      and what is not.
+    </p>
+  </header>
+
+  <section class="doors" aria-labelledby="doors-heading">
+    <h2 id="doors-heading">Start where you are</h2>
+    <ul>
+      {doors.map((d) => (
+        <li>
+          <a class="door" href={`#${d.id}`}>
+            <span class="door-label">{d.label}</span>
+            <span class="door-pitch">{d.pitch}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="parents" class="audience">
+    <h2>For parents</h2>
+    <p>
+      Many parents are asking two things: <strong>Can I use AI to help my kids
+      learn at home?</strong> and <strong>Is what I'm hearing true?</strong>
+    </p>
+    <ul class="topics">
+      <li><strong>Using AI at home.</strong> Practical ways to support your child's learning.</li>
+      <li><strong>Understanding the impact.</strong> What AI may mean for your child's education.</li>
+      <li><strong>Myths and concerns.</strong> Straight answers to what you have read on social media.</li>
+    </ul>
+    <p>
+      Heard a worry you want checked? Send it through the form below and it may
+      be answered publicly.
+    </p>
+    <a class="btn" href="/?role=parent#share" data-role="parent">Share a question or experience</a>
+  </section>
+
+  <section id="teachers" class="audience">
+    <h2>For teachers</h2>
+    <p>What is actually working in real classrooms, and what is not.</p>
+    <a class="btn" href="/?role=teacher#share" data-role="teacher">Share what you've seen</a>
+  </section>
+
+  <section id="administrators" class="audience">
+    <h2>For administrators and policymakers</h2>
+    <p>Policy examples, evidence, and what other Iowa districts are trying.</p>
+    <a class="btn" href="/?role=administrator#share" data-role="administrator">Share what you've seen</a>
+  </section>
+
+  <section id="share" class="share" aria-labelledby="share-heading">
+    <h2 id="share-heading">What's working? What isn't?</h2>
+    <p>
+      Tell us about AI in Iowa education. Every submission is reviewed before
+      anything is posted, and we will never publish your name or contact
+      details without your permission.
+    </p>
+
+    <form id="share-form" method="post" action="/api/testimonials">
+      <fieldset>
+        <legend>I am a...</legend>
+        <label><input type="radio" name="role" value="parent" /> Parent</label>
+        <label><input type="radio" name="role" value="teacher" /> Teacher</label>
+        <label><input type="radio" name="role" value="administrator" /> Administrator</label>
+        <label><input type="radio" name="role" value="other" /> Other</label>
+      </fieldset>
+
+      <label class="field">
+        <span>Your experience</span>
+        <textarea name="message" rows="6" required></textarea>
+      </label>
+
+      <label class="check">
+        <input type="checkbox" id="contact-ok" name="contact_ok" />
+        <span>Would you mind if we contacted you to learn more?</span>
+      </label>
+
+      <label class="field" id="email-field" hidden>
+        <span>Your email</span>
+        <input type="email" name="email" autocomplete="email" />
+      </label>
+
+      <button class="btn" type="submit">Submit for review</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>Iowa AI Education</p>
+  </footer>
 </Base>
 
-<style>
-  main {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 2rem;
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const role = params.get('role');
+  if (role) {
+    const radio = document.querySelector<HTMLInputElement>(
+      `input[name="role"][value="${CSS.escape(role)}"]`,
+    );
+    if (radio) radio.checked = true;
   }
+
+  document.querySelectorAll<HTMLAnchorElement>('a[data-role]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      const target = document.querySelector<HTMLInputElement>(
+        `input[name="role"][value="${a.dataset.role}"]`,
+      );
+      if (target) {
+        e.preventDefault();
+        target.checked = true;
+        document.getElementById('share')?.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+
+  const box = document.getElementById('contact-ok') as HTMLInputElement | null;
+  const emailField = document.getElementById('email-field') as HTMLElement | null;
+  const emailInput = emailField?.querySelector('input') as HTMLInputElement | null;
+  box?.addEventListener('change', () => {
+    if (!emailField || !emailInput) return;
+    emailField.hidden = !box.checked;
+    emailInput.required = box.checked;
+  });
+</script>
+
+<style>
+  :global(main), header, section, footer {
+    max-width: 44rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  .hero { padding-block: 2.5rem 1.5rem; }
   .eyebrow {
+    display: inline-block;
     text-transform: uppercase;
     letter-spacing: 0.15em;
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     font-weight: 600;
     color: var(--navy);
     background: var(--gold);
@@ -31,14 +175,62 @@ import Base from '../layouts/Base.astro';
     margin: 0 0 1rem;
   }
   h1 {
-    font-size: clamp(2.25rem, 8vw, 4rem);
-    line-height: 1.1;
+    font-size: clamp(1.9rem, 7vw, 3rem);
+    line-height: 1.15;
     margin: 0 0 1rem;
     color: var(--navy);
   }
-  .lede {
-    font-size: 1.15rem;
-    max-width: 32rem;
-    margin: 0;
+  h2 { color: var(--navy); margin: 0 0 0.75rem; font-size: 1.5rem; }
+  .lede { font-size: 1.15rem; margin: 0; }
+
+  .doors { padding-block: 1.5rem; }
+  .doors ul, .topics { list-style: none; margin: 0; padding: 0; }
+  .doors ul { display: grid; gap: 0.75rem; }
+  .door {
+    display: block;
+    padding: 1rem 1.1rem;
+    background: #fff;
+    border: 2px solid var(--navy);
+    border-radius: 0.75rem;
+    color: inherit;
+    text-decoration: none;
   }
+  .door:hover, .door:focus-visible { background: #f3f6fa; }
+  .door-label { display: block; font-weight: 700; font-size: 1.15rem; color: var(--navy); margin-bottom: 0.25rem; }
+  .door-pitch { display: block; }
+
+  .audience, .share { padding-block: 1.75rem; border-top: 1px solid #e3dfd3; }
+  .topics { display: grid; gap: 0.5rem; margin: 1rem 0; }
+  .topics li { padding-left: 1rem; border-left: 4px solid var(--gold); }
+
+  .btn {
+    display: inline-block;
+    background: var(--navy);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    padding: 0.8rem 1.25rem;
+    border: 0;
+    border-radius: 0.5rem;
+    text-decoration: none;
+    cursor: pointer;
+    min-height: 44px;
+  }
+  .btn:hover { background: #17304f; }
+
+  form { display: grid; gap: 1rem; margin-top: 1rem; }
+  fieldset { border: 1px solid #cfcab9; border-radius: 0.5rem; padding: 0.75rem 1rem; display: grid; gap: 0.5rem; }
+  legend { font-weight: 600; padding-inline: 0.25rem; }
+  fieldset label, .check { display: flex; gap: 0.6rem; align-items: center; min-height: 44px; }
+  .field { display: grid; gap: 0.35rem; font-weight: 600; }
+  .field[hidden] { display: none; }
+  textarea, input[type='email'] {
+    font: inherit;
+    padding: 0.7rem;
+    border: 1px solid #9a957f;
+    border-radius: 0.5rem;
+    width: 100%;
+  }
+  input[type='radio'], input[type='checkbox'] { width: 1.25rem; height: 1.25rem; }
+  footer { padding-block: 2rem; color: #555; }
 </style>
