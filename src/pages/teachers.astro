@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import ShareForm from '../components/ShareForm.astro';
+import TeacherSurvey from '../components/TeacherSurvey.astro';
 ---
 <Base
   title="For teachers · Iowa AI Education"
@@ -11,10 +12,88 @@ import ShareForm from '../components/ShareForm.astro';
       <p class="eyebrow">For teachers</p>
       <h1>What's working in Iowa classrooms?</h1>
       <p class="lede">
-        See what's working, what isn't, and share what you've learned so other
-        teachers can benefit.
+        Done right, AI can be a real benefit to you. It can help you do your
+        job better and have a greater impact on your students. It can also be
+        frustrating and concerning. We want to help, and we want to hear from
+        you.
       </p>
     </header>
+
+    <TeacherSurvey />
+
+    <section class="block">
+      <h2>Where teachers stand</h2>
+      <p>
+        Most teachers are already using AI, with little training behind it.
+        These are national figures, not Iowa-specific.
+      </p>
+      <ul class="list">
+        <li>In a 2026 survey of teachers, more than three-quarters used AI in at least one way to strengthen their practice, but 43% said they had received no training and less than a quarter said they had adequate training to help students use AI well. Source: <a href="https://edsurge.com/news/survey-most-parents-want-students-to-use-ai-in-school-with-strong-safeguards">EdSurge, November 2026</a>, citing Educators for Excellence.</li>
+        <li>Only 18% of public school teachers said they had received formal guidance from administrators on using AI tools. Source: <a href="https://www.axios.com/local/des-moines/2026/08/24/iowa-schools-classroom-ai-tools">Axios Des Moines, August 2026</a>, citing Gallup.</li>
+        <li>Teachers who use AI weekly estimate they save about 5.9 hours a week, roughly six weeks over a school year. That is their own estimate, from a survey of 2,232 teachers. Source: <a href="https://news.gallup.com/poll/691967/three-teachers-weekly-saving-six-weeks-year.aspx">Gallup and Walton Family Foundation, June 2025</a>.</li>
+      </ul>
+    </section>
+
+    <section class="block">
+      <h2>What the research says works, and what doesn't</h2>
+      <p>
+        Stanford's November 2026 review of 52 rigorous studies found that AI
+        helps teachers more clearly than it helps students.
+      </p>
+      <ul class="list">
+        <li><strong>Grading:</strong> in one study, teachers who used AI for a first pass at grading gave more feedback, and more detailed feedback.</li>
+        <li><strong>Lesson planning:</strong> teachers saved time generating lesson plans with no drop in lesson quality.</li>
+        <li><strong>Be careful:</strong> students who believed a lesson was AI-generated were less motivated. In one study from Turkey, students did worse when lower-performing teachers used AI-generated lesson plans.</li>
+        <li><strong>Student use:</strong> when students use AI to produce essays or solve problems, they learn little and do worse later on work done without AI. Results for AI that explains concepts or gives practice are mixed.</li>
+      </ul>
+      <p class="source">
+        Most of this research is from outside U.S. K-12 schools, so treat it
+        as a guide, not a guarantee. Source:
+        <a href="https://www.chalkbeat.org/2026/11/13/ai-research-review-shows-tools-help-teachers-more-than-students/">Chalkbeat on the Stanford review, November 2026</a>;
+        <a href="https://scale.stanford.edu/research-in-action/understanding-evidence-base-ai-k12-education">Stanford SCALE</a>.
+      </p>
+    </section>
+
+    <section class="block">
+      <h2>When AI shows up in student work</h2>
+      <p>
+        AI detectors are not a safe basis for an accusation. Independent
+        testing found seven popular detectors wrongly flagged an average of 61
+        percent of essays by non-native English speakers as AI-written. The
+        U.S. Department of Education has also warned that detectors can falsely
+        accuse students, with English learners as one example. Many students
+        also report worrying about being falsely accused. Sources:
+        <a href="https://www.hepi.ac.uk/2026/08/27/ai-detectors-and-the-fairness-gap-read-the-evidence-before-you-trust-the-score/">Higher Education Policy Institute, August 2026</a>;
+        <a href="https://www.edweek.org/technology/need-guidance-on-how-to-avoid-ai-pitfalls-new-resources-aim-to-help-schools/2024/11">Education Week on U.S. Department of Education resources, November 2024</a>;
+        <a href="https://www.rand.org/pubs/research_reports/RRA4742-1.html">RAND, March 2026</a>.
+      </p>
+      <p>
+        Students' sense of what counts as cheating is narrow: nearly 80% in a
+        RAND survey said using AI to understand an assignment was not cheating.
+        That makes clear, consistent classroom rules more useful than
+        guesswork. RAND recommends schoolwide clarity about what is allowed,
+        especially for homework. Source:
+        <a href="https://www.rand.org/news/press/2026/03/student-use-of-ai-for-homework-rises-as-concerns-grow.html">RAND, March 2026</a>.
+      </p>
+    </section>
+
+    <section class="block">
+      <h2>Training and resources</h2>
+      <p>
+        Winterset, Iowa, worked with the EDSAFE AI Alliance to build an AI
+        literacy framework for teachers and students, and piloted an AI
+        platform for lesson planning. See the
+        <a href="/administrators">administrators page</a> for the full
+        example, and the
+        <a href="https://educate.iowa.gov/headline-story/2026-02-16/winterset-embraces-ai-serve-educators-and-students">Iowa Department of Education story</a>.
+        EDSAFE's resources are at
+        <a href="https://www.edsafeai.org/">edsafeai.org</a>.
+      </p>
+      <p class="note">
+        In progress: a list of AI training for Iowa teachers. Know of a
+        program that has helped you? Tell us in the form below.
+      </p>
+    </section>
 
     <section class="block">
       <h2>Stories from Iowa teachers</h2>
@@ -22,11 +101,6 @@ import ShareForm from '../components/ShareForm.astro';
         Nothing posted yet. Submissions are reviewed before they appear here,
         and names are never shown without permission.
       </p>
-    </section>
-
-    <section class="block">
-      <h2>Training and resources</h2>
-      <p class="note">In progress: AI training and classroom resources for Iowa teachers.</p>
     </section>
 
     <ShareForm
