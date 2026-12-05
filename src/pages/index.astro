@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import NewsletterSignup from '../components/NewsletterSignup.astro';
 
 const doors = [
   {
@@ -36,6 +37,7 @@ const doors = [
   title="Iowa AI Education"
   description="A place for Iowa parents, teachers, and administrators to learn about AI in education and share what is working and what is not."
 >
+  <NewsletterSignup variant="bar" />
   <header class="hero">
     <p class="eyebrow">Iowa AI Education</p>
     <h1>AI is in Iowa classrooms. Let's learn from each other.</h1>
@@ -155,6 +157,7 @@ const doors = [
     </form>
   </section>
 
+  <NewsletterSignup variant="footer" />
   <footer>
     <p>Iowa AI Education</p>
   </footer>
