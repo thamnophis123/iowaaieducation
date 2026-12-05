@@ -4,7 +4,8 @@ interface Props {
 }
 const { variant = 'bar' } = Astro.props;
 ---
-<form class={`newsletter ${variant}`} method="post" action="/api/newsletter">
+<form class={`newsletter ${variant}`} data-endpoint="https://iowaaieducation-forms.thamnophis.workers.dev/subscribe" data-success="Thanks for signing up!">
+  <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
   <p class="nl-title">Get Iowa AI Education updates by email</p>
   <div class="nl-row">
     <label class="nl-field">
@@ -24,12 +25,15 @@ const { variant = 'bar' } = Astro.props;
     </label>
     <button type="submit">Sign up</button>
   </div>
+  <p class="form-status" role="status"></p>
 </form>
 
 <style>
   .newsletter { padding: 0.75rem 1.25rem; }
   .bar { background: var(--navy); color: #fff; }
   .footer { background: #eef1f6; color: var(--ink); margin-top: 2rem; }
+  .hp { position: absolute; left: -9999px; }
+  .form-status { max-width: 44rem; margin: 0.4rem auto 0; font-weight: 600; min-height: 1.2rem; }
   .nl-title { margin: 0 auto 0.5rem; max-width: 44rem; font-weight: 600; }
   .nl-row {
     max-width: 44rem;
