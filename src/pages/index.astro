@@ -3,23 +3,32 @@ import Base from '../layouts/Base.astro';
 
 const doors = [
   {
+    id: 'policymakers',
+    role: 'policymaker',
+    label: 'Policymakers and state government',
+    pitch:
+      'A statewide picture of how AI is being used in Iowa schools, the policy gaps, and what other states are doing.',
+  },
+  {
     id: 'parents',
     role: 'parent',
     label: "I'm a parent",
     pitch:
-      "Practical ways to use AI to support your child's learning at home, and honest answers to the worries you've seen online, including whether AI makes kids less capable.",
+      "Wondering if AI belongs in your child's learning? Find practical ways to use it at home, and honest answers to what you've heard online, including whether it makes kids less capable.",
   },
   {
     id: 'teachers',
     role: 'teacher',
     label: "I'm a teacher",
-    pitch: "See what's working in Iowa classrooms, and share what you've learned.",
+    pitch:
+      "See what's working in Iowa classrooms, what isn't, and share what you've learned so other teachers can benefit.",
   },
   {
     id: 'administrators',
-    role: 'administrator',
-    label: "I'm an administrator or policymaker",
-    pitch: 'Policy examples, evidence, and what other Iowa districts are trying.',
+    role: 'district_admin',
+    label: "I'm a district administrator",
+    pitch:
+      'Learn how to build and roll out an AI policy in your district, with real examples from Iowa schools to learn from.',
   },
 ];
 ---
@@ -76,9 +85,21 @@ const doors = [
   </section>
 
   <section id="administrators" class="audience">
-    <h2>For administrators and policymakers</h2>
-    <p>Policy examples, evidence, and what other Iowa districts are trying.</p>
-    <a class="btn" href="/?role=administrator#share" data-role="administrator">Share what you've seen</a>
+    <h2>For district administrators</h2>
+    <p>
+      We lead with the practical question: how do you build and roll out an AI
+      policy in your district? Real examples from Iowa schools follow.
+    </p>
+    <a class="btn" href="/?role=district_admin#share" data-role="district_admin">Share your district's approach</a>
+  </section>
+
+  <section id="policymakers" class="audience">
+    <h2>For policymakers and state government</h2>
+    <p>
+      A statewide picture of how AI is being used in Iowa schools, where the
+      policy gaps are, and what other states are doing.
+    </p>
+    <a class="btn" href="/?role=policymaker#share" data-role="policymaker">Share what you're looking for</a>
   </section>
 
   <section id="share" class="share" aria-labelledby="share-heading">
@@ -94,7 +115,8 @@ const doors = [
         <legend>I am a...</legend>
         <label><input type="radio" name="role" value="parent" /> Parent</label>
         <label><input type="radio" name="role" value="teacher" /> Teacher</label>
-        <label><input type="radio" name="role" value="administrator" /> Administrator</label>
+        <label><input type="radio" name="role" value="district_admin" /> District administrator</label>
+        <label><input type="radio" name="role" value="policymaker" /> State policymaker</label>
         <label><input type="radio" name="role" value="other" /> Other</label>
       </fieldset>
 
