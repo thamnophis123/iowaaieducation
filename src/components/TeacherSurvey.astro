@@ -1,0 +1,126 @@
+---
+const questions = [
+  {
+    name: 'ai_use',
+    legend: 'How often do you use AI in your work as a teacher?',
+    options: [
+      ['never', 'Never'],
+      ['rarely', 'Rarely'],
+      ['weekly', 'Weekly'],
+      ['daily', 'Daily'],
+    ],
+  },
+  {
+    name: 'trained',
+    legend: 'Do you feel adequately trained to use AI in your teaching?',
+    options: [
+      ['yes', 'Yes'],
+      ['somewhat', 'Somewhat'],
+      ['no', 'No'],
+    ],
+  },
+  {
+    name: 'wants_training',
+    legend: 'Would you like more training or support on AI?',
+    options: [
+      ['yes', 'Yes'],
+      ['no', 'No'],
+      ['unsure', 'Not sure'],
+    ],
+  },
+];
+---
+<section id="teacher-survey" class="block" aria-labelledby="teacher-survey-heading">
+  <h2 id="teacher-survey-heading">Quick survey for Iowa teachers</h2>
+  <p>
+    Five short questions about AI in your classroom. It takes about two
+    minutes. <strong>Responses are anonymous unless you choose to leave your
+    name or email.</strong>
+  </p>
+  <p class="source">
+    We will only ever share combined results, never one teacher's or school's
+    answers. Results will reflect the people who choose to respond, so they
+    are not a statewide poll.
+  </p>
+
+  <form
+    id="teacher-survey-form"
+    data-endpoint="https://iowaaieducation-forms.thamnophis.workers.dev/teacher-survey"
+    data-success="Thank you. Your answers were received."
+  >
+    <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+    {questions.map((q) => (
+      <fieldset>
+        <legend>{q.legend}</legend>
+        {q.options.map(([value, label]) => (
+          <label><input type="radio" name={q.name} value={value} required /> {label}</label>
+        ))}
+      </fieldset>
+    ))}
+
+    <fieldset>
+      <legend>Overall, is AI a net negative or a net positive for your teaching?</legend>
+      <div class="scale">
+        {[1, 2, 3, 4, 5].map((n) => (
+          <label class="scale-opt"><input type="radio" name="rating" value={String(n)} required /> <span>{n}</span></label>
+        ))}
+      </div>
+      <p class="scale-key"><span>1 = Very negative</span><span>5 = Very positive</span></p>
+    </fieldset>
+
+    <label class="field">
+      <span>What frustrates or concerns you about AI, and what help would you want? (optional)</span>
+      <textarea name="concerns" rows="4" maxlength="2000"></textarea>
+    </label>
+
+    <label class="field">
+      <span>Your name (optional)</span>
+      <input type="text" name="name" autocomplete="name" maxlength="120" />
+    </label>
+
+    <label class="check">
+      <input type="checkbox" id="teacher-contact-ok" name="contact_ok" />
+      <span>Would you mind if we contacted you to learn more?</span>
+    </label>
+
+    <label class="field" id="teacher-email-field" data-email-field hidden>
+      <span>Your email</span>
+      <input type="email" name="email" autocomplete="email" />
+    </label>
+
+    <button class="btn" type="submit">Submit survey</button>
+    <p class="form-status" role="status"></p>
+  </form>
+</section>
+
+<script>
+  import '../scripts/forms.ts';
+
+  const box = document.getElementById('teacher-contact-ok') as HTMLInputElement | null;
+  const emailField = document.getElementById('teacher-email-field') as HTMLElement | null;
+  const emailInput = emailField?.querySelector('input') as HTMLInputElement | null;
+  box?.addEventListener('change', () => {
+    if (!emailField || !emailInput) return;
+    emailField.hidden = !box.checked;
+    emailInput.required = box.checked;
+  });
+</script>
+
+<style>
+  form { display: grid; gap: 1rem; margin-top: 1rem; }
+  fieldset { border: 1px solid #cfcab9; border-radius: 0.5rem; padding: 0.75rem 1rem; display: grid; gap: 0.5rem; }
+  legend { font-weight: 600; padding-inline: 0.25rem; }
+  fieldset label, .check { display: flex; gap: 0.6rem; align-items: center; min-height: 44px; }
+  .field { display: grid; gap: 0.35rem; font-weight: 600; }
+  .field[hidden] { display: none; }
+  textarea, input[type='email'], input[type='text']:not(.hp) {
+    font: inherit; padding: 0.7rem; border: 1px solid #9a957f; border-radius: 0.5rem; width: 100%;
+  }
+  input[type='radio'], input[type='checkbox'] { width: 1.25rem; height: 1.25rem; }
+  .scale { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .scale-opt { border: 1px solid #9a957f; border-radius: 0.5rem; padding: 0 0.9rem; justify-content: center; }
+  .scale-key { display: flex; justify-content: space-between; margin: 0; font-size: 0.9rem; }
+  .hp { position: absolute; left: -9999px; }
+  .form-status { margin: 0; min-height: 1.5rem; font-weight: 600; color: var(--navy); }
+</style>
