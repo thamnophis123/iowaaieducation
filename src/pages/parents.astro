@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import ShareForm from '../components/ShareForm.astro';
+---
+<Base
+  title="For parents · Iowa AI Education"
+  description="Practical ways to use AI to support your child's learning, and honest answers to what you've heard about AI."
+>
+  <main class="wrap">
+    <header class="hero">
+      <p class="eyebrow">For parents</p>
+      <h1>Does AI belong in your child's learning?</h1>
+      <p class="lede">
+        Find practical ways to use it at home, and honest answers to what
+        you've heard online, including whether it makes kids less capable.
+      </p>
+    </header>
+
+    <section class="block">
+      <h2>Can I use AI to help my child learn at home?</h2>
+      <p class="note">In progress: practical ideas, organized by age group.</p>
+    </section>
+
+    <section class="block">
+      <h2>Is what I'm hearing true?</h2>
+      <p>
+        Many parents share the worry that AI will hurt kids' thinking. In a
+        national survey, 61% of parents agreed that greater AI use will harm
+        students' critical-thinking skills. Source:
+        <a href="https://www.rand.org/pubs/research_reports/RRA4180-1.html">RAND, September 30, 2025</a>.
+      </p>
+      <p class="note">
+        In progress: short, evidence-based answers to the most common worries,
+        each with its source. Have one to add? Use the form below.
+      </p>
+    </section>
+
+    <section class="block">
+      <h2>What's happening in my child's school?</h2>
+      <p>Questions you can ask your child's teacher or school:</p>
+      <ul class="list">
+        <li>Does our school or district have a policy on AI? Can I read it?</li>
+        <li>When is my child allowed to use AI, and when is it not allowed?</li>
+        <li>Have teachers had any training on AI?</li>
+        <li>How will you tell me if my child's work involved AI?</li>
+        <li>What AI tools does the school use, and what happens to my child's data?</li>
+      </ul>
+    </section>
+
+    <ShareForm
+      role="parent"
+      heading="Tell us what you're seeing"
+      intro="Tell us what your kids are doing with AI in school, and how you feel about it."
+    />
+  </main>
+</Base>

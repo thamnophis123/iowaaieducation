@@ -1,0 +1,94 @@
+---
+interface Props {
+  role?: string;
+  heading?: string;
+  intro?: string;
+}
+const {
+  role,
+  heading = "What's working? What isn't?",
+  intro = 'Tell us about AI in Iowa education.',
+} = Astro.props;
+const roles = [
+  ['parent', 'Parent'],
+  ['teacher', 'Teacher'],
+  ['district_admin', 'District administrator'],
+  ['policymaker', 'State policymaker'],
+  ['other', 'Other'],
+];
+---
+<section id="share" class="block" aria-labelledby="share-heading">
+  <h2 id="share-heading">{heading}</h2>
+  <p>
+    {intro} Every submission is reviewed before anything is posted, and we will
+    never publish your name or contact details without your permission.
+  </p>
+
+  <form
+    id="share-form"
+    data-endpoint="https://iowaaieducation-forms.thamnophis.workers.dev/testimonial"
+    data-success="Thank you. Your submission will be reviewed before anything is posted."
+  >
+    <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <fieldset>
+      <legend>I am a...</legend>
+      {roles.map(([value, label]) => (
+        <label><input type="radio" name="role" value={value} checked={value === role} /> {label}</label>
+      ))}
+    </fieldset>
+
+    <label class="field">
+      <span>Your experience</span>
+      <textarea name="message" rows="6" required></textarea>
+    </label>
+
+    <label class="check">
+      <input type="checkbox" id="contact-ok" name="contact_ok" />
+      <span>Would you mind if we contacted you to learn more?</span>
+    </label>
+
+    <label class="field" id="email-field" hidden>
+      <span>Your email</span>
+      <input type="email" name="email" autocomplete="email" />
+    </label>
+
+    <button class="btn" type="submit">Submit for review</button>
+    <p class="form-status" role="status"></p>
+  </form>
+</section>
+
+<script>
+  import '../scripts/forms.ts';
+
+  const wanted = new URLSearchParams(window.location.search).get('role');
+  if (wanted) {
+    const radio = document.querySelector<HTMLInputElement>(
+      `input[name="role"][value="${CSS.escape(wanted)}"]`,
+    );
+    if (radio) radio.checked = true;
+  }
+
+  const box = document.getElementById('contact-ok') as HTMLInputElement | null;
+  const emailField = document.getElementById('email-field') as HTMLElement | null;
+  const emailInput = emailField?.querySelector('input') as HTMLInputElement | null;
+  box?.addEventListener('change', () => {
+    if (!emailField || !emailInput) return;
+    emailField.hidden = !box.checked;
+    emailInput.required = box.checked;
+  });
+</script>
+
+<style>
+  form { display: grid; gap: 1rem; margin-top: 1rem; }
+  fieldset { border: 1px solid #cfcab9; border-radius: 0.5rem; padding: 0.75rem 1rem; display: grid; gap: 0.5rem; }
+  legend { font-weight: 600; padding-inline: 0.25rem; }
+  fieldset label, .check { display: flex; gap: 0.6rem; align-items: center; min-height: 44px; }
+  .field { display: grid; gap: 0.35rem; font-weight: 600; }
+  .field[hidden] { display: none; }
+  textarea, input[type='email'] {
+    font: inherit; padding: 0.7rem; border: 1px solid #9a957f; border-radius: 0.5rem; width: 100%;
+  }
+  input[type='radio'], input[type='checkbox'] { width: 1.25rem; height: 1.25rem; }
+  .hp { position: absolute; left: -9999px; }
+  .form-status { margin: 0; min-height: 1.5rem; font-weight: 600; color: var(--navy); }
+</style>
