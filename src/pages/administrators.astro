@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import ShareForm from '../components/ShareForm.astro';
+import AdminSurvey from '../components/AdminSurvey.astro';
 ---
 <Base
   title="For district administrators · Iowa AI Education"
@@ -41,6 +42,8 @@ import ShareForm from '../components/ShareForm.astro';
       </p>
       <p>More examples are coming. Is your district doing something worth sharing? Use the form below.</p>
     </section>
+
+    <AdminSurvey />
 
     <ShareForm
       role="district_admin"
