@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base
+  title="Community · Iowa AI Education"
+  description="A place for Iowa parents, teachers, administrators and policymakers to learn from each other. Events, training and shared tips are coming soon."
+>
+  <main class="wrap">
+    <header class="hero">
+      <p class="eyebrow">Community</p>
+      <h1>Parents, teachers, administrators and policymakers, together</h1>
+      <p class="lede">
+        We think the best ideas about AI in Iowa schools will come from
+        people hearing each other. This is where that will happen. It is
+        just getting started.
+      </p>
+    </header>
+
+    <section class="block">
+      <h2>What's here</h2>
+      <ul class="cards">
+        <li><a href="/community/events"><strong>Events and conferences</strong><span>Online sessions and gatherings. Coming soon.</span></a></li>
+        <li><a href="/community/training"><strong>Training</strong><span>Ways to build your skills with AI. Coming soon.</span></a></li>
+        <li><a href="/community/share-whats-working"><strong>Share what's working</strong><span>Short tips from Iowa parents and teachers, reviewed before they appear. Coming soon.</span></a></li>
+      </ul>
+      <p>
+        Nothing is scheduled or posted yet, and we won't fill these pages
+        with anything that isn't real. To hear first when something is,
+        sign up with the email form at the top or bottom of this page.
+      </p>
+      <p class="source">Page last updated December 6, 2026.</p>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .cards { list-style: none; margin: 0.75rem 0 1rem; padding: 0; display: grid; gap: 0.75rem; }
+  .cards a {
+    display: block; background: #fff; border: 1px solid #d7d2c0; border-left: 4px solid var(--gold);
+    border-radius: 0.5rem; padding: 0.85rem 1rem; text-decoration: none; color: var(--ink); min-height: 44px;
+  }
+  .cards a:hover { border-color: var(--navy); }
+  .cards strong { display: block; color: var(--navy); font-size: 1.05rem; }
+  .cards span { display: block; font-size: 0.95rem; color: #444; margin-top: 0.15rem; }
+</style>

@@ -1,0 +1,25 @@
+---
+interface Props {
+  heading: string;
+  updated: string;
+}
+const { heading, updated } = Astro.props;
+---
+<section class="block coming">
+  <h2>{heading}</h2>
+  <p class="soon"><strong>Coming soon.</strong> Nothing is scheduled or posted yet.</p>
+  <slot />
+  <p>
+    <strong>Want to hear first?</strong> Sign up with the email form at the
+    top or bottom of this page, and tell us if you're a parent, teacher,
+    administrator or policymaker.
+  </p>
+  <p class="source">Page last updated {updated}.</p>
+</section>
+
+<style>
+  .soon {
+    background: #fff; border: 1px dashed #9a957f; border-radius: 0.5rem;
+    padding: 0.6rem 0.9rem; margin: 0 0 1rem;
+  }
+</style>
