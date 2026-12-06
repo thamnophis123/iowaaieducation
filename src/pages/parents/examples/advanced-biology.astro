@@ -1,0 +1,84 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ShareForm from '../../../components/ShareForm.astro';
+import Prompt from '../../../components/Prompt.astro';
+---
+<Base
+  title="My daughter wants advanced biology and our school doesn't offer it · Iowa AI Education"
+  description="How to use AI to find advanced course options in Iowa and to study at home, with the state's own programs."
+>
+  <main class="wrap">
+    <header class="hero">
+      <p class="eyebrow"><a href="/parents/using-ai-to-teach">Using AI to teach your kids</a></p>
+      <h1>"My daughter wants to be a doctor, but our high school doesn't offer advanced biology."</h1>
+      <p class="lede">
+        There are Iowa programs built for this, and AI can help you find the
+        right one and help her study in the meantime.
+      </p>
+    </header>
+
+    <section class="block">
+      <h2>Step 1: Find the options</h2>
+      <p>
+        Smaller schools can't offer every course. Iowa has several ways for a
+        student to take a course their school doesn't offer. AI can help you
+        sort them out and plan the conversation with her counselor.
+      </p>
+      <Prompt>
+        <p>My daughter is in ninth grade in Iowa and wants to be a doctor. Our high school doesn't offer advanced biology. What are the ways an Iowa student can take a course her school doesn't offer? Then give me a list of questions to ask her school counselor.</p>
+      </Prompt>
+
+      <h2>Step 2: See what comes back</h2>
+      <p class="note">
+        This is an illustration we wrote to show the idea. It is not a real
+        conversation, and your results will look different.
+      </p>
+      <Prompt label="The AI might suggest asking the counselor">
+        <ul>
+          <li>Does our school have a way to take Advanced Placement courses online?</li>
+          <li>Can she take a college biology course at a community college while in high school, and who pays?</li>
+          <li>Will the course count toward her high school credits and graduation requirements?</li>
+          <li>What are the deadlines and the steps to sign up?</li>
+        </ul>
+      </Prompt>
+      <p>
+        Check anything AI tells you about Iowa programs against the official
+        pages below, since details and deadlines change.
+      </p>
+    </section>
+
+    <section class="block">
+      <h2>Programs to know about in Iowa</h2>
+      <ul class="list">
+        <li><strong>Iowa Online AP Academy.</strong> It provides free access to nearly 30 online advanced courses for Iowa students who don't have access to those courses in their schools, and any eligible Iowa student may register. Check the current course list for biology. Source: <a href="https://belinblank.education.uiowa.edu/Students/ioapa/">Belin-Blank Center, Iowa Online AP Academy</a>.</li>
+        <li><strong>Senior Year Plus.</strong> The state's umbrella for advanced options, including Advanced Placement courses, concurrent enrollment (high school students taking community college courses through agreements with their district), and the Postsecondary Enrollment Options Act, which lets high school students enroll in courses at eligible colleges. Source: <a href="https://educate.iowa.gov/higher-ed/senior-year-plus">Iowa Department of Education, Senior Year Plus</a>.</li>
+      </ul>
+      <p>
+        Her counselor is the person who can confirm eligibility, cost, credit
+        and deadlines for your district. Bring the list of questions.
+      </p>
+    </section>
+
+    <section class="block">
+      <h2>Step 3: Help her get a head start</h2>
+      <p>
+        While you sort out the course, AI can be a study partner for biology
+        she is already curious about.
+      </p>
+      <Prompt>
+        <p>I'm a ninth grader who wants to be a doctor. Quiz me on how cells get energy, one question at a time. If I get one wrong, don't just give the answer. Give me a hint first. After five questions, tell me what I should review.</p>
+      </Prompt>
+      <ul class="list">
+        <li>Ask it to turn a textbook chapter she pastes in into a set of practice questions.</li>
+        <li>Have her explain a concept back, like how the heart pumps blood, and ask the AI what she missed.</li>
+        <li>Ask for ideas to explore careers in medicine, then talk with a real doctor or nurse in your community.</li>
+      </ul>
+    </section>
+
+    <ShareForm
+      role="parent"
+      heading="Found a way to get an advanced course?"
+      intro="Tell us what worked for your family so we can share it with other Iowa parents."
+    />
+  </main>
+</Base>

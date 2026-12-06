@@ -1,0 +1,33 @@
+---
+interface Props {
+  label?: string;
+}
+const { label = 'Try typing this' } = Astro.props;
+---
+<figure class="prompt">
+  <figcaption>{label}</figcaption>
+  <div class="prompt-text"><slot /></div>
+</figure>
+
+<style>
+  .prompt {
+    margin: 0.75rem 0 1rem;
+    background: #fff;
+    border: 1px solid #d7d2c0;
+    border-left: 4px solid var(--navy);
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+  }
+  .prompt figcaption {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--navy);
+    margin-bottom: 0.35rem;
+  }
+  .prompt-text { font-size: 1rem; }
+  .prompt-text :global(p) { margin: 0 0 0.5rem; }
+  .prompt-text :global(p:last-child) { margin-bottom: 0; }
+  .prompt-text :global(ul), .prompt-text :global(ol) { margin: 0.25rem 0 0.5rem; padding-left: 1.2rem; }
+</style>

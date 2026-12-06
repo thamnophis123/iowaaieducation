@@ -1,0 +1,86 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ShareForm from '../../../components/ShareForm.astro';
+import Prompt from '../../../components/Prompt.astro';
+---
+<Base
+  title="My sixth grader is struggling with algebra · Iowa AI Education"
+  description="A step-by-step example of using AI as a hint-giving math tutor for a sixth grader."
+>
+  <main class="wrap">
+    <header class="hero">
+      <p class="eyebrow"><a href="/parents/using-ai-to-teach">Using AI to teach your kids</a></p>
+      <h1>"My sixth grader is struggling with algebra."</h1>
+      <p class="lede">
+        You don't need to remember the math yourself. Here is how to use AI
+        as a patient tutor that gives hints instead of answers.
+      </p>
+    </header>
+
+    <section class="block">
+      <h2>What sixth graders are learning</h2>
+      <p>
+        In Iowa, sixth-grade math is where algebra begins. Iowa's Family
+        Guide lists ratios and proportions, working with fractions, decimals
+        and negative numbers, and expressions and equations. Source:
+        <a href="https://educate.iowa.gov/media/12209/download">Iowa 6th Grade Family Guide</a>.
+        So "algebra" at this age usually means using a letter for an unknown
+        number, like solving 3x + 5 = 20.
+      </p>
+    </section>
+
+    <section class="block">
+      <h2>Step 1: Ask for hints, not answers</h2>
+      <p>
+        This is the most important part. Tell the AI not to solve it. Tools
+        that give hints and ask questions tend to support learning better
+        than tools that hand over answers, according to the research Common
+        Sense Media points to (see the
+        <a href="/parents/using-ai-to-teach">main guide</a>).
+      </p>
+      <Prompt>
+        <p>My son is in sixth grade and is stuck on equations like 3x + 5 = 20. Please don't solve it for him. Ask him what he's tried, then give one hint at a time so he does each step himself. Use short, friendly sentences.</p>
+      </Prompt>
+
+      <h2>Step 2: See what comes back</h2>
+      <p class="note">
+        This is an illustration we wrote to show the idea. It is not a real
+        conversation, and your results will look different.
+      </p>
+      <Prompt label="The AI might say">
+        <p>What's the first thing you'd try with 3x + 5 = 20?</p>
+        <p>Here's a hint. Something was done to x to get 20: it was multiplied by 3, and then 5 was added. To find x, we undo those steps in reverse order. What undoes the "+ 5"?</p>
+      </Prompt>
+      <p>
+        Your son subtracts 5 from both sides and gets 3x = 15. The AI might
+        then ask what undoes "times 3." He divides by 3 and finds x = 5, and
+        the AI can ask him to check it by putting 5 back in: 3 × 5 + 5 = 20.
+      </p>
+
+      <h2>Step 3: Keep going</h2>
+      <ul class="list">
+        <li>"Give him five equations like this, easy to harder. Show one at a time, and wait for his answer before the next."</li>
+        <li>"He got x = 4 for 2x − 3 = 11. What mistake might he have made?" (A good tutor would spot that he may have subtracted 3 instead of adding it: 11 − 3 = 8, then 8 ÷ 2 = 4. The right answer is 7.)</li>
+        <li>"Make a word problem about a soccer team that uses an equation like this."</li>
+        <li>After a session, have him explain one problem to you in his own words. If he can teach it, he knows it.</li>
+      </ul>
+    </section>
+
+    <section class="block">
+      <h2>Work with his teacher too</h2>
+      <p>
+        If one topic keeps tripping him up, tell the teacher what you saw.
+        Iowa's Family Guide suggests asking what topics are being studied in
+        class and how you can help at home. The Department of Education also
+        lists free family math resources:
+        <a href="https://educate.iowa.gov/pk-12/standards/instruction/mathematics/mathematics-supports-resources-families">Iowa Department of Education, Math Supports for Families</a>.
+      </p>
+    </section>
+
+    <ShareForm
+      role="parent"
+      heading="Has this worked for your child?"
+      intro="Tell us what you tried, what helped, and what you'd change."
+    />
+  </main>
+</Base>

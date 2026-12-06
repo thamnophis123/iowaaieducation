@@ -1,0 +1,98 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ShareForm from '../../../components/ShareForm.astro';
+import Prompt from '../../../components/Prompt.astro';
+---
+<Base
+  title="Is homeschooling right for my child? · Iowa AI Education"
+  description="How to use AI to think through homeschooling in Iowa and plan a first month, with the state's own options."
+>
+  <main class="wrap">
+    <header class="hero">
+      <p class="eyebrow"><a href="/parents/using-ai-to-teach">Using AI to teach your kids</a></p>
+      <h1>"School isn't working for my child. Should I homeschool?"</h1>
+      <p class="lede">
+        AI can help you think the decision through and plan a first month.
+        It can't make the decision, and it doesn't replace Iowa's rules.
+      </p>
+    </header>
+
+    <section class="block">
+      <h2>Step 1: Get clear on what isn't working</h2>
+      <p>
+        Before anything else, write down what is going wrong at school.
+        Homeschooling is one answer, and sometimes a conversation with the
+        teacher or a change of classroom fixes the real problem. AI is a good
+        thinking partner for this.
+      </p>
+      <Prompt>
+        <p>I'm thinking about homeschooling my child, who is in fourth grade, because school isn't a good fit. I'm not sure it's the right choice. Help me think it through. Ask me what's going wrong, what my child needs, and how much time I'd have. Then list my options, including ones that aren't homeschooling.</p>
+      </Prompt>
+
+      <h2>Step 2: See what comes back</h2>
+      <p class="note">
+        This is an illustration we wrote to show the idea. It is not a real
+        conversation, and your results will look different.
+      </p>
+      <Prompt label="The AI might ask">
+        <ul>
+          <li>What specifically is hard at school: the schoolwork, the other kids, the pace, or something else?</li>
+          <li>What has your child said about it?</li>
+          <li>Have you talked with the teacher or principal? What happened?</li>
+          <li>How many hours a day could you realistically spend teaching, and what would your work schedule look like?</li>
+        </ul>
+      </Prompt>
+      <p>
+        From your answers it might lay out options, such as working with the
+        school on changes, trying a different school, or homeschooling, with
+        what each would ask of you.
+      </p>
+
+      <h2>Step 3: If you're leaning toward homeschooling</h2>
+      <Prompt>
+        <p>I'm leaning toward homeschooling my fourth grader in Iowa. Using the Iowa Academic Standards for fourth grade, help me plan a simple first month: a daily schedule, what to cover in reading and math, and how I'll tell whether it's working. Keep it realistic for a beginner.</p>
+      </Prompt>
+      <p>
+        For a plan that fits Iowa's expectations, paste in your child's grade
+        from the
+        <a href="https://educate.iowa.gov/pk-12/standards/academics/iowa-academic-standards-family-guides">Iowa Academic Standards Family Guides</a>
+        so the AI works from the state's own wording.
+      </p>
+    </section>
+
+    <section class="block">
+      <h2>What Iowa requires</h2>
+      <p>
+        Iowa has more than one way to homeschool, and the paperwork differs
+        by option. The Department of Education describes three:
+      </p>
+      <ul class="list">
+        <li><strong>Competent Private Instruction, Option 1:</strong> instruction provided or supervised by a licensed practitioner.</li>
+        <li><strong>Competent Private Instruction, Option 2:</strong> instruction supervised by a parent, guardian, or custodian without a current Iowa teaching license.</li>
+        <li><strong>Independent Private Instruction:</strong> an option with its own criteria, including that it is not accredited and has private or religious-based instruction as its primary purpose.</li>
+      </ul>
+      <p>
+        Source:
+        <a href="https://educate.iowa.gov/pk-12/educational-choice/homeschooling">Iowa Department of Education, Homeschooling</a>.
+        The Department's
+        <a href="https://educate.iowa.gov/media/7743/download">Private Instruction Handbook (August 2025)</a>
+        explains each option, including what to file and when. Iowa also
+        changed some homeschool rules in 2026, so check the Department's
+        <a href="https://educate.iowa.gov/media/13089/download">technical assistance on the 2026 legislation</a>
+        and the current handbook before you decide. This page is not legal
+        advice.
+      </p>
+      <p class="note">
+        Ask the AI to explain anything in the handbook in plain English, but
+        confirm the rules with the Department or your school district before
+        you act.
+      </p>
+    </section>
+
+    <ShareForm
+      role="parent"
+      heading="Have you homeschooled in Iowa?"
+      intro="Tell us what you wish you'd known, and how AI helped or didn't."
+    />
+  </main>
+</Base>

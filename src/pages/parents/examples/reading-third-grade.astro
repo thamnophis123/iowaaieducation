@@ -1,0 +1,96 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ShareForm from '../../../components/ShareForm.astro';
+import Prompt from '../../../components/Prompt.astro';
+---
+<Base
+  title="My third grader is having trouble reading · Iowa AI Education"
+  description="A step-by-step example of using AI to support a child who is struggling with reading, with Iowa's school supports."
+>
+  <main class="wrap">
+    <header class="hero">
+      <p class="eyebrow"><a href="/parents/using-ai-to-teach">Using AI to teach your kids</a></p>
+      <h1>"My third grader is having trouble reading."</h1>
+      <p class="lede">
+        Here is what trying AI could look like tonight, step by step, plus
+        the supports your child's school is expected to offer.
+      </p>
+    </header>
+
+    <section class="block">
+      <h2>Step 1: Tell it what you're seeing</h2>
+      <p>
+        You don't need special wording. Describe your child the way you would
+        to a friend who teaches. Leave out your child's name and your school.
+      </p>
+      <Prompt>
+        <p>My daughter is in third grade and reading is hard for her. She guesses at words she doesn't know and gets tired quickly. I'm not a teacher. Ask me a few questions about what I'm noticing, then suggest ten minutes of reading practice we can do tonight.</p>
+      </Prompt>
+
+      <h2>Step 2: See what comes back</h2>
+      <p class="note">
+        This is an illustration we wrote to show the idea. It is not a real
+        conversation, and your results will look different.
+      </p>
+      <Prompt label="The AI might ask">
+        <ul>
+          <li>When she hits a word she doesn't know, does she sound it out, guess from the picture, or skip it?</li>
+          <li>Is she slow but mostly accurate, or does she make a lot of mistakes?</li>
+          <li>When you read a story aloud to her, does she understand it well?</li>
+        </ul>
+      </Prompt>
+      <p>
+        Those questions matter. Trouble sounding out words and trouble
+        understanding a story are different problems, and they call for
+        different help. After your answers, it might suggest something like
+        taking turns reading a short page aloud, having her re-read a
+        sentence after you, and finishing with two questions about the story.
+        Keep it short and friendly. Praise effort, not speed.
+      </p>
+
+      <h2>Step 3: Keep going</h2>
+      <p>Some follow-ups you can paste in as the weeks go on:</p>
+      <ul class="list">
+        <li>"Write a short story of about 100 words for a third grader that uses lots of words with the 'ea' and 'ee' sounds, about a kid who loves horses."</li>
+        <li>"Give me five questions to ask after she reads this page, from easy to a little harder."</li>
+        <li>"She did better this week. What should we try next?"</li>
+      </ul>
+      <p>
+        Keep sessions to 10 to 15 minutes, and sit with her. You are the
+        reading partner. The AI is your coach.
+      </p>
+    </section>
+
+    <section class="block">
+      <h2>What the school should be doing too</h2>
+      <p>
+        AI at home is a helper, and it cannot tell you why reading is hard.
+        Your child's school has tools it doesn't, and Iowa requires some of
+        them.
+      </p>
+      <ul class="list">
+        <li><strong>Reading screening.</strong> Iowa requires schools to assess all students in kindergarten through third grade for reading using an approved assessment, so that students at risk get help early. Parents may contact their local school with questions about their child's screening results. Source: <a href="https://educate.iowa.gov/pk-12/special-education/programs-services/dyslexia">Iowa Department of Education, Dyslexia</a>.</li>
+        <li><strong>Why third grade matters.</strong> The Department of Education calls third grade the gateway, when students are expected to move from learning to read to reading to learn, and says early literacy requirements exist to help students become proficient readers by the end of third grade. Source: <a href="https://educate.iowa.gov/pk-12/standards/instruction/literacy/early-literacy-implementation">Iowa Department of Education, Early Literacy Implementation</a>.</li>
+        <li><strong>You can ask for an evaluation.</strong> Iowa's rules say a parent whose child is getting extra help at school may request a full evaluation for special education at any time. Source: <a href="https://educate.iowa.gov/pk-12/special-education/state-guidance/initial-evaluation">Iowa Department of Education, Initial Evaluation</a>.</li>
+      </ul>
+      <h3>Questions to take to the teacher</h3>
+      <ul class="list">
+        <li>What were my child's reading screening results this year?</li>
+        <li>What extra reading help is my child getting, and how often?</li>
+        <li>What can we do at home that matches what you're teaching?</li>
+        <li>If reading stays hard, how do I ask for an evaluation?</li>
+      </ul>
+      <p class="source">
+        See your child's grade in the
+        <a href="https://educate.iowa.gov/pk-12/standards/academics/iowa-academic-standards-family-guides">Iowa Academic Standards Family Guides</a>
+        for what third graders are expected to learn in reading.
+      </p>
+    </section>
+
+    <ShareForm
+      role="parent"
+      heading="Has this worked for your child?"
+      intro="Tell us what you tried, what helped, and what you'd change."
+    />
+  </main>
+</Base>
