@@ -2,6 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import ShareForm from '../../../components/ShareForm.astro';
 import Prompt from '../../../components/Prompt.astro';
+import TryTools from '../../../components/TryTools.astro';
 ---
 <Base
   title="My third grader is having trouble reading · Iowa AI Education"
@@ -62,6 +63,44 @@ import Prompt from '../../../components/Prompt.astro';
     </section>
 
     <section class="block">
+      <h2>What Iowa expects of a third grader</h2>
+      <p>
+        You don't have to guess what your child should be able to do. Iowa
+        has written it down, and AI can read it. Here are some of the things
+        Iowa's 3rd Grade Family Guide says students may be learning in
+        reading. Source:
+        <a href="https://educate.iowa.gov/media/12206/download">Iowa 3rd Grade Family Guide</a>.
+      </p>
+      <ul class="list">
+        <li>Decoding longer, multisyllabic words.</li>
+        <li>Reading text carefully to find the details that support the main idea.</li>
+        <li>Comparing two texts on the same topic.</li>
+        <li>Building vocabulary through word analysis and reading many kinds of text.</li>
+      </ul>
+      <p>
+        Paste a few of those into the AI and ask it to build a short,
+        friendly lesson around one of them.
+      </p>
+      <Prompt>
+        <p>In Iowa, third graders are expected to decode multisyllabic words and to find details that support the main idea. My daughter finds this hard. Teach her about multisyllabic words with a few short, friendly activities, one at a time. Then give her five quick questions, and tell me what she did well and what to practice next.</p>
+      </Prompt>
+      <p>
+        That last step is the useful one. After a few questions, the AI can
+        tell you which kinds of words she handled well and which ones still
+        trip her up, so your next ten minutes have a clear target. This is a
+        quick informal check, not a test score, and it doesn't replace the
+        school's screening. If something worries you, bring what you saw to
+        her teacher.
+      </p>
+      <p>
+        The reassuring part is that you aren't doing this alone and you
+        aren't starting from scratch. The goal is already written down, the
+        AI can break it into small steps, and you can celebrate each one
+        with her along the way.
+      </p>
+    </section>
+
+    <section class="block">
       <h2>What the school should be doing too</h2>
       <p>
         AI at home is a helper, and it cannot tell you why reading is hard.
@@ -86,6 +125,8 @@ import Prompt from '../../../components/Prompt.astro';
         for what third graders are expected to learn in reading.
       </p>
     </section>
+
+    <TryTools />
 
     <ShareForm
       role="parent"
