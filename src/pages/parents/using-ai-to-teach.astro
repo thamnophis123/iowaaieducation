@@ -36,6 +36,20 @@ import ShareForm from '../../components/ShareForm.astro';
     </section>
 
     <section class="block">
+      <h2>Start with your situation</h2>
+      <p>
+        Pick the one that sounds most like your family. Each page shows what
+        to type, what you might get back, and where to go next.
+      </p>
+      <ul class="cards">
+        <li><a href="/parents/examples/reading-third-grade"><strong>My third grader is having trouble reading</strong><span>A reading partner at home, and the school supports Iowa requires</span></a></li>
+        <li><a href="/parents/examples/algebra-sixth-grade"><strong>My sixth grader is struggling with algebra</strong><span>A tutor that gives hints, not answers</span></a></li>
+        <li><a href="/parents/examples/homeschooling"><strong>School isn't working. Should I homeschool?</strong><span>Think it through, and see Iowa's options</span></a></li>
+        <li><a href="/parents/examples/advanced-biology"><strong>My daughter wants a course our school doesn't offer</strong><span>Advanced biology for a future doctor, and Iowa programs that help</span></a></li>
+      </ul>
+    </section>
+
+    <section class="block">
       <h2>Try this tonight</h2>
       <p>
         AI can be a patient learning partner, one that never tires of "why?"
@@ -218,3 +232,14 @@ import ShareForm from '../../components/ShareForm.astro';
     />
   </main>
 </Base>
+
+<style>
+  .cards { list-style: none; margin: 0.75rem 0 0; padding: 0; display: grid; gap: 0.75rem; }
+  .cards a {
+    display: block; background: #fff; border: 1px solid #d7d2c0; border-left: 4px solid var(--gold);
+    border-radius: 0.5rem; padding: 0.85rem 1rem; text-decoration: none; color: var(--ink); min-height: 44px;
+  }
+  .cards a:hover { border-color: var(--navy); }
+  .cards strong { display: block; color: var(--navy); font-size: 1.05rem; }
+  .cards span { display: block; font-size: 0.95rem; color: #444; margin-top: 0.15rem; }
+</style>
