@@ -43,7 +43,14 @@ const links = [
     <span id="content" tabindex="-1"></span>
     <slot />
     <NewsletterSignup variant="footer" />
-    <footer class="wrap sitefooter"><p>Iowa AI Education</p></footer>
+    <footer class="wrap sitefooter">
+      <p>Iowa AI Education</p>
+      <p class="privacy-note">
+        We count visits to pages with privacy-friendly analytics. It uses no
+        cookies and doesn't follow individuals around the web.
+      </p>
+    </footer>
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "06bace2d638e458a8ce5edaa4f9045b8"}'></script>
     <script is:inline>
       // On phones the menu starts folded away; on larger screens it stays open.
       (function () {
@@ -131,4 +138,6 @@ const links = [
   .note { background: #fff; border: 1px dashed #9a957f; border-radius: 0.5rem; padding: 0.6rem 0.9rem; color: #444; font-size: 0.95rem; }
   .list { margin: 0.5rem 0 1rem; padding-left: 1.2rem; display: grid; gap: 0.4rem; }
   .sitefooter { padding-block: 1.5rem; color: #555; }
+  .privacy-note { font-size: 0.9rem; margin: 0.25rem 0 0; }
+  @media print { .newsletter, .sitenav, .skip, .sitefooter, .noprint { display: none !important; } }
 </style>
