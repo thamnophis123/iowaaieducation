@@ -6,43 +6,110 @@ import Card from '../../components/Card.astro';
 import CardGrid from '../../components/CardGrid.astro';
 ---
 <Base
-  title="Accountability · For policymakers · Iowa AI Education"
-  description="How AI use in Iowa schools could be evaluated openly, with results anyone can see."
+  title="Accountability that leads to support · For policymakers · Iowa AI Education"
+  description="A proposal to test: a timely, shared picture of what is taught and how students are doing, so help reaches Iowa schools and families sooner."
 >
   <main class="wrap">
     <header class="hero">
       <div class="hero-icon"><Icon name="check" size={30} /></div>
       <p class="eyebrow"><a href="/policymakers">For policymakers</a></p>
-      <h1>What would real accountability look like?</h1>
+      <h1>Accountability that leads to support</h1>
       <p class="lede">
-        AI could make results easier to see and compare across districts. That
-        is a possibility, not a documented result. Here is what we propose
-        so far.
+        The goal is to see where help is needed, early, and send it. It is not
+        to catch or punish anyone. Smaller districts with fewer resources may
+        need the most help.
       </p>
     </header>
 
     <section class="block">
-      <h2>A proposal for open evaluation</h2>
+      <p class="statement">
+        This is a proposal to test, not a finished plan. We have not found an
+        Iowa system like it, or evidence that visibility alone improves
+        results. The point of testing is to find out.
+      </p>
+      <p class="source">From Joe, who started this site.</p>
+    </section>
+
+    <section class="block">
+      <h2>The idea</h2>
       <p>
-        After the first round of teacher training, invite volunteer classrooms
-        to take part in a careful evaluation of whether, where and how AI
-        helps, hurts, or makes no difference to student learning. The question
-        is framed neutrally because the research shows it can go either way.
+        When AI tools are used across Iowa schools, they could give the
+        Department of Education and the Area Education Agencies a timely
+        picture of what is being taught, how it is being taught, and how
+        students are doing on it. Today, many problems show up only in
+        year-end results. With a clearer picture sooner, help could go to a
+        district or a skill where students are slipping before the year is
+        over.
+      </p>
+      <CardGrid>
+        <Card href="#schools" icon="building" tone="navy" title="Support for schools">See where help is needed, and send it.</Card>
+        <Card href="#parents" icon="home" tone="gold" title="Parents in the loop">A shared picture of what their child is learning.</Card>
+      </CardGrid>
+    </section>
+
+    <section class="block" id="schools">
+      <h2>Support for schools and districts</h2>
+      <p>
+        The state and the AEAs would use the picture to offer help, such as
+        training, materials or extra hands. Districts with the fewest
+        resources could be first in line for support, not first in line for
+        scrutiny. Teachers and parents would see the same clear picture.
       </p>
       <ul class="list">
-        <li><strong>Consent:</strong> voluntary, with parental permission and student assent.</li>
-        <li><strong>Safety first:</strong> no open-ended student chatbot access until the tool has passed safety testing, including multi-turn tests on mental-health topics.</li>
-        <li><strong>Design:</strong> comparison classrooms, outcomes chosen in advance, and an independent evaluator such as a university partner.</li>
-        <li><strong>Transparency:</strong> commit in advance to publishing results even if they are unflattering.</li>
+        <li><strong>Aggregate, not individual.</strong> The state and AEAs see results for schools, districts and skills, not for individual teachers or students.</li>
+        <li><strong>No consequences for teachers.</strong> Participation never affects grades or teacher evaluations.</li>
+        <li><strong>No extra paperwork.</strong> The design goal is to draw on tools teachers already use, rather than ask them to report more.</li>
+        <li><strong>Public reporting.</strong> Findings are published, including the unflattering ones.</li>
+      </ul>
+    </section>
+
+    <section class="block" id="parents">
+      <h2>Parents in the loop</h2>
+      <p>
+        Many parents learn about a problem only at report cards. A
+        parent-facing view could show what was taught this week, whether
+        homework was assigned, whether it was turned in, and how their child
+        did on it. That makes parents partners in the loop, not an
+        afterthought.
+      </p>
+      <ul class="list">
+        <li><strong>A shared picture that supports the child.</strong> The aim is for a parent to know, not for a child to feel watched.</li>
+        <li><strong>Clear limits on who sees what.</strong> A parent sees their own child's information. Anything student-level beyond that requires parental permission and privacy review.</li>
+        <li><strong>Not a tool for catching teachers out.</strong> If it feels that way, it loses the teachers it needs.</li>
       </ul>
     </section>
 
     <section class="block">
-      <h2>What is protected</h2>
-      <ul class="list">
-        <li>A teacher's own training results go to that teacher. Districts and the state see aggregate results only.</li>
-        <li>Participation never affects grades or teacher evaluations.</li>
-      </ul>
+      <Collapse title="What the evidence says, and what we don't know">
+        <ul class="list">
+          <li>Giving parents specific information can help. In a randomized study, text messages to parents about their child's missing assignments and grades increased student effort and achievement. Source: <a href="https://www.cesifo.org/DocDL/cesifo1_wp6101.pdf">Bergman, CESifo working paper, 2016</a>, describing Bergman (2014).</li>
+          <li>Results are not uniform. In the same paper, only about a quarter of parents ever used a school's parent portal. A randomized study in two Dutch secondary schools found effects of a parent app differed by grade and family background, including a negative effect on effort in grade 9. Source: <a href="https://core.ac.uk/download/231492815.pdf">Haelermans and Ghysels, field experiment</a>.</li>
+          <li>We have not found evidence that real-time visibility for a state education agency improves student results. That is why this is framed as a pilot.</li>
+          <li>We have not found an Iowa cost estimate or a design for how the data would be collected without adding to teachers' work.</li>
+        </ul>
+      </Collapse>
+    </section>
+
+    <section class="block">
+      <Collapse title="How we would test it">
+        <p>
+          After the first round of teacher training, invite volunteer
+          classrooms to take part in a careful evaluation of whether, where
+          and how AI helps, hurts, or makes no difference to student
+          learning. The question is framed neutrally because the research
+          shows it can go either way.
+        </p>
+        <ul class="list">
+          <li><strong>Consent:</strong> voluntary, with parental permission and student assent.</li>
+          <li><strong>Safety first:</strong> no open-ended student chatbot access until the tool has passed safety testing, including multi-turn tests on mental-health topics.</li>
+          <li><strong>Design:</strong> comparison classrooms, outcomes chosen in advance, and an independent evaluator such as a university partner.</li>
+          <li><strong>Transparency:</strong> commit in advance to publishing results even if they are unflattering.</li>
+          <li><strong>Privacy:</strong> a teacher's own training results go to that teacher. Districts and the state see aggregate results only.</li>
+        </ul>
+      </Collapse>
+    </section>
+
+    <section class="block">
       <p class="note">
         This page is still being developed. Have ideas on what accountability
         should include? Tell us with the form on the
