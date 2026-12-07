@@ -3,16 +3,27 @@ import Base from '../layouts/Base.astro';
 import ShareForm from '../components/ShareForm.astro';
 import Collapse from '../components/Collapse.astro';
 import Icon from '../components/Icon.astro';
+import Card from '../components/Card.astro';
+import CardGrid from '../components/CardGrid.astro';
 ---
 <Base
   title="For policymakers · Iowa AI Education"
-  description="A statewide picture of AI in Iowa schools, the policy gaps, and what other states are doing."
+  description="AI can revolutionize Iowa education in three areas: student performance, accountability, and cost. A statewide picture, the policy gaps, and what other states are doing."
 >
   <main class="wrap">
     <header class="hero">
       <div class="hero-icon"><Icon name="capitol" size={30} /></div>
       <p class="eyebrow">For policymakers and state government</p>
-      <h1>The biggest change in education in generations</h1>
+      <h1>AI can revolutionize Iowa education</h1>
+      <p class="lede">
+        The biggest changes are possible in three areas. How fast Iowa moves
+        is in the hands of its leaders.
+      </p>
+      <CardGrid>
+        <Card href="#opportunity" icon="chart" tone="green" title="Student performance">The strongest evidence: teachers' time and tutoring that reaches more students, when AI gives hints and practice, not answers.</Card>
+        <Card href="#evaluation" icon="check" tone="navy" title="Accountability">AI could make results easier to see and compare. That is a possibility, not a documented result. Our proposal would publish findings, even unflattering ones.</Card>
+        <Card href="#shared-tech" icon="building" tone="gold" title="Cost">An opportunity to reduce costs. There is no Iowa figure yet, and we found no district that cut its budget while raising results.</Card>
+      </CardGrid>
     </header>
 
     <section class="block">
@@ -33,7 +44,7 @@ import Icon from '../components/Icon.astro';
       </p>
     </section>
 
-    <section class="block">
+    <section class="block" id="opportunity">
       <h2>The opportunity: better outcomes and lower costs</h2>
       <p>
         Rarely has a technology offered a chance to improve educational
@@ -171,7 +182,7 @@ import Icon from '../components/Icon.astro';
       </ul>
     </section>
 
-    <section class="block">
+    <section class="block" id="evaluation">
       <h2>Who decides, and what's protected</h2>
       <p>
         A small central committee keeps the effort on track and makes the
@@ -214,7 +225,7 @@ import Icon from '../components/Icon.astro';
       </ul>
     </section>
 
-    <section class="block">
+    <section class="block" id="shared-tech">
       <h2>Beyond the hub: shared technology</h2>
       <p>
         A related idea: Iowa's 325 districts each buy and secure their own
