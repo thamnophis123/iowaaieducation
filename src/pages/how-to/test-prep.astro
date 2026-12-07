@@ -1,0 +1,87 @@
+---
+import Base from '../../layouts/Base.astro';
+import Prompt from '../../components/Prompt.astro';
+---
+<Base
+  title="State and national tests: practice and what the scores mean · Iowa AI Education"
+  description="Iowa's state test and the national ACT and AP exams, where to find real practice questions, and how AI can help score and plan."
+>
+  <main class="wrap">
+    <header class="hero">
+      <p class="eyebrow"><a href="/how-to/where-is-your-child">Where is your child?</a></p>
+      <h1>State and national tests</h1>
+      <p class="lede">
+        How to see where your child stands on the tests that count, using
+        real practice questions, and how AI can help with the next step.
+      </p>
+    </header>
+
+    <section class="block">
+      <h2>The tests, in plain words</h2>
+      <ul class="list">
+        <li>
+          <strong>Iowa's state test (Iowa LEAD).</strong> The state's new
+          assessment, first given in spring 2026, covers math and reading and
+          writing in grades 3 to 11, and science in grades 5, 8 and 11. See
+          <a href="/how-to/checking-progress">Checking where your child is</a>.
+          We could not confirm that the state has published official practice
+          tests for it. Ask your child's school whether it has sample items.
+        </li>
+        <li>
+          <strong>The ACT.</strong> A national college readiness test. The
+          ACT publishes
+          <a href="https://www.act.org/content/act/en/products-and-services/the-act/test-preparation/free-act-test-prep.html">free official full-length practice tests</a>,
+          and its free
+          <a href="https://www.act.org/content/dam/act/unsecured/documents/Preparing-for-the-ACT.pdf">Preparing for the ACT guide</a>
+          includes a practice test, answer keys and self-scoring instructions.
+        </li>
+        <li>
+          <strong>AP exams.</strong> Taken after an Advanced Placement
+          course. The College Board posts
+          <a href="https://apcentral.collegeboard.org/courses/past-exam-questions">past free-response questions with scoring guidelines</a>.
+        </li>
+        <li>
+          <strong>NAEP.</strong> A national assessment that samples students.
+          It doesn't give individual scores, but the state notes that it
+          provides
+          <a href="https://educate.iowa.gov/pk-12/standards/assessment/summative">sample questions and booklets made of released items</a>.
+        </li>
+      </ul>
+    </section>
+
+    <section class="block">
+      <h2>Take a real practice test, then use AI to learn from it</h2>
+      <p>
+        Use official practice questions, not AI-written ones. AI-made
+        questions may not match the real test's format or difficulty. Then
+        let AI help with what comes after.
+      </p>
+      <ol class="list">
+        <li><strong>Sit a practice section.</strong> Timed if your child is older, untimed for a first try. Use the official answer key.</li>
+        <li><strong>Get the score from the official key.</strong> The ACT's guide includes self-scoring instructions. Use those for the actual score. AI can make arithmetic mistakes.</li>
+        <li><strong>Ask AI to find the pattern.</strong> It's good at spotting which kinds of questions went wrong.</li>
+      </ol>
+      <Prompt label="Find weak spots">
+        <p>My [grade] child took this practice test. Here are the questions they missed and their wrong answers, with the correct answers: [paste]. Group the mistakes by skill. Tell me the top three skills to practice, and why they probably went wrong.</p>
+      </Prompt>
+      <Prompt label="Build practice from the gaps">
+        <p>Using those three skills, plan a two-week practice schedule of about 15 minutes a day. Use hints, not answers. Then give me a short check at the end to see what improved.</p>
+      </Prompt>
+    </section>
+
+    <section class="block">
+      <h2>What a practice score means</h2>
+      <p>
+        A practice score is a rough guide. A different day, a different test
+        form and nerves can all change it. Treat it as a way to decide what to
+        practice, not as a prediction. For what ACT scores suggest about
+        college courses, see
+        <a href="/how-to/college-ready">Is your child ready for college?</a>
+      </p>
+      <p class="source">
+        Practice tests are our suggestion, not a guarantee of results.
+        Page last updated December 7, 2026.
+      </p>
+    </section>
+  </main>
+</Base>
