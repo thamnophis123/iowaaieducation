@@ -1,6 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import ShareForm from '../components/ShareForm.astro';
+import Icon from '../components/Icon.astro';
+import Collapse from '../components/Collapse.astro';
+import Card from '../components/Card.astro';
+import CardGrid from '../components/CardGrid.astro';
 import TeacherSurvey from '../components/TeacherSurvey.astro';
 ---
 <Base
@@ -9,6 +13,7 @@ import TeacherSurvey from '../components/TeacherSurvey.astro';
 >
   <main class="wrap">
     <header class="hero">
+      <div class="hero-icon"><Icon name="pencil" size={30} /></div>
       <p class="eyebrow">For teachers</p>
       <h1>What's working in Iowa classrooms?</h1>
       <p class="lede">
@@ -18,6 +23,11 @@ import TeacherSurvey from '../components/TeacherSurvey.astro';
         you.
       </p>
     </header>
+
+    <CardGrid>
+      <Card href="/how-to/lesson-plans" icon="book" tone="green" title="Lesson plans from Iowa's standards">Turn the state's standards into a week of lessons.</Card>
+      <Card href="/how-to/tutoring-and-practice" icon="bulb" tone="gold" title="Tutoring and practice">A simple loop to teach a skill so it sticks.</Card>
+    </CardGrid>
 
     <TeacherSurvey />
 
@@ -35,7 +45,7 @@ import TeacherSurvey from '../components/TeacherSurvey.astro';
     </section>
 
     <section class="block">
-      <h2>What the research says works, and what doesn't</h2>
+      <Collapse title="What the research says works, and what doesn't">
       <p>
         Stanford's November 2026 review of 52 rigorous studies found that AI
         helps teachers more clearly than it helps students.
@@ -52,10 +62,11 @@ import TeacherSurvey from '../components/TeacherSurvey.astro';
         <a href="https://www.chalkbeat.org/2026/11/13/ai-research-review-shows-tools-help-teachers-more-than-students/">Chalkbeat on the Stanford review, November 2026</a>;
         <a href="https://scale.stanford.edu/research-in-action/understanding-evidence-base-ai-k12-education">Stanford SCALE</a>.
       </p>
+          </Collapse>
     </section>
 
     <section class="block">
-      <h2>When AI shows up in student work</h2>
+      <Collapse title="When AI shows up in student work">
       <p>
         AI detectors are not a safe basis for an accusation. A 2023 Stanford
         study found seven popular detectors wrongly flagged an average of 61
@@ -78,10 +89,11 @@ import TeacherSurvey from '../components/TeacherSurvey.astro';
         especially for homework. Source:
         <a href="https://www.rand.org/news/press/2026/03/student-use-of-ai-for-homework-rises-as-concerns-grow.html">RAND, March 2026</a>.
       </p>
+          </Collapse>
     </section>
 
     <section class="block">
-      <h2>Training and resources</h2>
+      <Collapse title="Training and resources">
       <p>
         Winterset, Iowa, worked with the EDSAFE AI Alliance to build an AI
         literacy framework for teachers and students, and piloted an AI
@@ -102,6 +114,7 @@ import TeacherSurvey from '../components/TeacherSurvey.astro';
         Know of a program that has helped you? Tell us in the form below and
         we'll add it to this list.
       </p>
+          </Collapse>
     </section>
 
     <section class="block">

@@ -1,6 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import ShareForm from '../components/ShareForm.astro';
+import Icon from '../components/Icon.astro';
+import Collapse from '../components/Collapse.astro';
+import Card from '../components/Card.astro';
+import CardGrid from '../components/CardGrid.astro';
 import AdminSurvey from '../components/AdminSurvey.astro';
 ---
 <Base
@@ -9,6 +13,7 @@ import AdminSurvey from '../components/AdminSurvey.astro';
 >
   <main class="wrap">
     <header class="hero">
+      <div class="hero-icon"><Icon name="building" size={30} /></div>
       <p class="eyebrow">For district administrators</p>
       <h1>Build and roll out an AI policy in your district</h1>
       <p class="lede">
@@ -23,7 +28,7 @@ import AdminSurvey from '../components/AdminSurvey.astro';
         a starting point, not legal advice.
       </p>
 
-      <h3>What a policy should cover</h3>
+      <Collapse title={`What a policy should cover`} open>
       <p>
         Mason City's policy, adopted in January 2024 on guidance from the Iowa
         Association of School Boards, says decisions about AI tools should
@@ -44,7 +49,9 @@ import AdminSurvey from '../components/AdminSurvey.astro';
         <a href="https://www.k12dive.com/news/ai-new-school-year-iowa-city-schools/724163/">K-12 Dive, August 2024</a>.
       </p>
 
-      <h3>Who to involve</h3>
+      </Collapse>
+
+      <Collapse title={`Who to involve`}>
       <p>
         Iowa City formed an AI work group of students, administrators, support
         staff, and community members, on the advice of the nonprofit Digital
@@ -54,7 +61,9 @@ import AdminSurvey from '../components/AdminSurvey.astro';
         below.
       </p>
 
-      <h3>How to roll it out</h3>
+      </Collapse>
+
+      <Collapse title={`How to roll it out`}>
       <ul class="list">
         <li><strong>Start with a champion group.</strong> Iowa City has teacher representatives from each building meet monthly to learn generative AI and evaluate tools.</li>
         <li><strong>Test before you finalize.</strong> Iowa City is testing its draft in grade 6-12 English classes and using the feedback to refine it.</li>
@@ -62,17 +71,21 @@ import AdminSurvey from '../components/AdminSurvey.astro';
         <li><strong>Treat the policy as a living document.</strong> Winterset updates its policies as technology changes. A Gazette report describes its board-approved policy the same way.</li>
       </ul>
 
-      <h3>Common pitfalls</h3>
+      </Collapse>
+
+      <Collapse title={`Common pitfalls`}>
       <ul class="list">
         <li><strong>Relying on AI detectors.</strong> Iowa City's guidance tells teachers to use multiple approaches when they suspect misuse, because detectors can be inaccurate. A 2023 Stanford study found seven popular detectors wrongly flagged an average of 61% of essays by non-native English speakers (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10382961/">Liang et al., Patterns</a>). Current vendors say their error rates are much lower, but a 2026 review found rates vary widely by tool (<a href="https://www.hepi.ac.uk/2026/08/27/ai-detectors-and-the-fairness-gap-read-the-evidence-before-you-trust-the-score/">Higher Education Policy Institute</a>).</li>
         <li><strong>Leaving teachers without guidance.</strong> Nationally, only 18% of public school teachers said they had received formal guidance from administrators on AI tools (<a href="https://news.gallup.com/poll/710534/teachers-receive-no-formal-guidance.aspx">Gallup, May 2026</a>).</li>
         <li><strong>Adopting tools without evidence.</strong> Stanford's 2026 review found the evidence is thin and mixed, and recommends testing specific tools against clear goals before scaling them (<a href="https://scale.stanford.edu/research-in-action/understanding-evidence-base-ai-k12-education">Stanford SCALE</a>).</li>
       </ul>
-    </section>
+
+      </Collapse>
+</section>
 
     <section class="block">
       <h2>Examples from across Iowa</h2>
-      <h3>Winterset</h3>
+      <Collapse title={`Winterset`}>
       <ul class="list">
         <li>Formed an AI task force of nearly 20 teachers and administrators, which wrote its first AI policies in spring 2024 and updates them as technology changes.</li>
         <li>Piloted an AI platform for lesson planning, assessments, and family communication.</li>
@@ -83,7 +96,8 @@ import AdminSurvey from '../components/AdminSurvey.astro';
         Source:
         <a href="https://educate.iowa.gov/headline-story/2026-02-16/winterset-embraces-ai-serve-educators-and-students">Iowa Department of Education, February 16, 2026</a>.
       </p>
-      <h3>Iowa City</h3>
+      </Collapse>
+      <Collapse title={`Iowa City`}>
       <ul class="list">
         <li>Has a board-adopted policy requiring age-appropriate AI training for students and vetting of AI tools by the superintendent or designee, including a check of curriculum fit, student data privacy, and cybersecurity.</li>
         <li>Teacher representatives from each building meet monthly as an AI champion group.</li>
@@ -93,7 +107,8 @@ import AdminSurvey from '../components/AdminSurvey.astro';
         <a href="https://www.k12dive.com/news/ai-new-school-year-iowa-city-schools/724163/">K-12 Dive, August 2024</a>;
         <a href="https://www.thegazette.com/?p=388660">The Gazette, November 2024</a>.
       </p>
-      <h3>Mason City</h3>
+      </Collapse>
+      <Collapse title={`Mason City`}>
       <ul class="list">
         <li>Adopted AI policies in January 2024, advised by the Iowa Association of School Boards, covering student protection, privacy, accessibility, accuracy, and staff oversight.</li>
         <li>Held a professional development day on using AI properly in the classroom.</li>
@@ -102,7 +117,8 @@ import AdminSurvey from '../components/AdminSurvey.astro';
         Source:
         <a href="https://www.govtech.com/education/k-12/mason-city-schools-iowa-define-ai-uses-and-policies">GovTech, March 2024</a>.
       </p>
-      <h3>Waukee and Ankeny</h3>
+      </Collapse>
+      <Collapse title={`Waukee and Ankeny`}>
       <ul class="list">
         <li>Axios Des Moines reported that Waukee became Iowa's first district to join OpenAI's ChatGPT for Teachers pilot, and that Ankeny teachers have used ChatGPT and MagicSchool for personalized reading materials and language assistance.</li>
       </ul>
@@ -110,7 +126,8 @@ import AdminSurvey from '../components/AdminSurvey.astro';
         Source (we could not confirm these details elsewhere):
         <a href="https://www.axios.com/local/des-moines/2026/08/24/iowa-schools-classroom-ai-tools">Axios Des Moines, August 2026</a>.
       </p>
-      <p>Is your district doing something worth sharing? Use the form below.</p>
+      </Collapse>
+<p>Is your district doing something worth sharing? Use the form below.</p>
     </section>
 
     <AdminSurvey />
