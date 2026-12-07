@@ -1,0 +1,170 @@
+---
+import Base from '../../layouts/Base.astro';
+import TryTools from '../../components/TryTools.astro';
+
+const grades = [
+  ['Kindergarten', 'Kindergarten', 12203],
+  ['1st grade', '1st grade', 12204],
+  ['2nd grade', '2nd grade', 12205],
+  ['3rd grade', '3rd grade', 12206],
+  ['4th grade', '4th grade', 12207],
+  ['5th grade', '5th grade', 12208],
+  ['6th grade', '6th grade', 12209],
+  ['7th grade', '7th grade', 12210],
+  ['8th grade', '8th grade', 12211],
+  ['High school (grades 9 to 12)', 'high school', 12212],
+];
+const guides = grades.map(([label, name, id]) => ({
+  label, name, url: `https://educate.iowa.gov/media/${id}/download?inline`,
+}));
+const interests = ['Baseball', 'Animals', 'Art', 'Music', 'Building and Legos', 'Space', 'Cooking', 'Video games', 'Cars and trucks', 'Dinosaurs', 'Sports', 'Stories and books'];
+---
+<Base
+  title="Start here: build a prompt for your child · Iowa AI Education"
+  description="Pick a grade, a subject and how your child is doing. Get a ready-to-use prompt based on Iowa's standards."
+>
+  <main class="wrap">
+    <header class="hero">
+      <p class="eyebrow"><a href="/how-to">How to use AI in education</a></p>
+      <h1>Start here</h1>
+      <p class="lede">
+        Answer a few questions. You get a ready-to-use prompt to copy into an
+        AI tool. Nothing you pick is saved or sent anywhere.
+      </p>
+    </header>
+
+    <form id="builder" class="block" onsubmit="return false">
+      <h2>1. Grade and subject</h2>
+      <label for="grade">Your child's grade</label>
+      <select id="grade">
+        {guides.map((g, i) => <option value={String(i)}>{g.label}</option>)}
+      </select>
+      <label for="subject">Subject</label>
+      <select id="subject">
+        <option value="reading and writing (English language arts)">Reading and writing</option>
+        <option value="math">Math</option>
+        <option value="science">Science</option>
+      </select>
+
+      <h2>2. How is it going?</h2>
+      <p>
+        One of the great strengths of AI is that it adapts as your child
+        grows. Tell it how the last lesson went and it changes the next one:
+        smaller steps when something is hard, more challenge when it's easy.
+        That works wherever your child is starting from, and it keeps
+        adjusting as their abilities develop. Pick a starting point. You can
+        change it any time.
+      </p>
+      <fieldset>
+        <legend>Where is your child right now?</legend>
+        <label><input type="radio" name="level" value="start" checked> Just getting started with this</label>
+        <label><input type="radio" name="level" value="fine"> Doing fine</label>
+        <label><input type="radio" name="level" value="hard"> Finding it hard</label>
+        <label><input type="radio" name="level" value="more"> Ready for more challenge</label>
+      </fieldset>
+
+      <h2>3. Interests</h2>
+      <p>
+        AI can reshape a lesson around what your child loves, in seconds. Math
+        practice can use baseball, reading can use dinosaurs, science can use
+        cooking. The same standard, taught through something your child
+        cares about. Pick some or type your own.
+      </p>
+      <fieldset>
+        <legend>Pick any that fit</legend>
+        <div class="chips">
+          {interests.map((i) => <label class="chip"><input type="checkbox" name="interest" value={i.toLowerCase()}> {i}</label>)}
+        </div>
+      </fieldset>
+      <label for="other">Something else (optional)</label>
+      <input id="other" type="text" placeholder="For example: horses, chess, trains" autocomplete="off">
+
+      <h2>4. Time</h2>
+      <label for="minutes">Minutes per day</label>
+      <select id="minutes">
+        <option>10</option><option selected>15</option><option>20</option><option>30</option><option>45</option>
+      </select>
+    </form>
+
+    <section class="block" aria-live="polite">
+      <h2>Your prompt</h2>
+      <p>
+        Open the <a id="guide" href={guides[0].url} rel="noopener">Iowa Family Guide</a>
+        for this grade, copy the part for your subject, and paste it where the
+        prompt says. Then copy the prompt into an AI tool.
+      </p>
+      <textarea id="out" readonly rows="14"></textarea>
+      <button id="copy" type="button">Copy the prompt</button>
+      <p id="status" class="source" role="status"></p>
+      <p class="source">
+        The Family Guides summarize what Iowa students learn in reading and
+        writing, math and science. Source:
+        <a href="https://educate.iowa.gov/pk-12/standards/academics/iowa-academic-standards-family-guides">Iowa Academic Standards Family Guides</a>.
+        There is one guide per grade through 8th grade and one for high school.
+      </p>
+    </section>
+
+    <TryTools />
+
+    <section class="block">
+      <p class="source">
+        AI can make mistakes. Check the lessons against the standards and read
+        any answers yourself. This tool is our suggestion, not a tested
+        program. Page last updated December 7, 2026.
+      </p>
+    </section>
+  </main>
+</Base>
+
+<script is:inline define:vars={{ guides }}>
+  const $ = (id) => document.getElementById(id);
+  const levelText = {
+    start: 'They are just getting started with this. Begin with the basics and build up gently.',
+    fine: 'They are doing fine. Keep a steady pace with a mix of practice and one stretch question.',
+    hard: 'They find this hard. Use small steps, plenty of encouragement, and break each idea into pieces.',
+    more: 'They are ready for more challenge. Go deeper, add harder problems, and move faster.',
+  };
+  function build() {
+    const g = guides[Number($('grade').value)];
+    const subject = $('subject').value;
+    const level = document.querySelector('input[name=level]:checked').value;
+    const picks = [...document.querySelectorAll('input[name=interest]:checked')].map((e) => e.value);
+    const other = $('other').value.trim();
+    if (other) picks.push(other);
+    const interests = picks.length ? 'They enjoy ' + picks.join(', ') + '. Use these to make the lessons interesting.' : 'Ask me what they enjoy and use it to make the lessons interesting.';
+    const text =
+`I'm helping my child with ${subject} in ${g.name}. ${levelText[level]} ${interests}
+
+Please base everything on the Iowa Academic Standards for ${g.name}. Here is the part of the Iowa Family Guide for this grade:
+
+[PASTE THE ${subject.toUpperCase()} SECTION HERE. Guide: ${g.url}]
+
+First, explain in plain English what my child needs to be able to do this year. Then plan one week of lessons, about ${$('minutes').value} minutes a day. Each day: a short goal, an activity that uses their interests, and two questions to check understanding. Use hints and questions instead of giving away answers. At the end of each day I'll tell you how it went, and you'll adjust the next day to fit.`;
+    $('out').value = text;
+    $('guide').href = g.url;
+  }
+  document.getElementById('builder').addEventListener('input', build);
+  $('copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('out').value); $('status').textContent = 'Copied.'; }
+    catch (e) { $('out').select(); $('status').textContent = 'Press and hold the text to copy it.'; }
+  });
+  build();
+</script>
+
+<style>
+  label { display: block; margin: 0.6rem 0 0.2rem; font-weight: 600; }
+  select, input[type=text], textarea {
+    width: 100%; font: inherit; padding: 0.6rem; border: 1px solid #d7d2c0; border-radius: 0.5rem; background: #fff;
+  }
+  fieldset { border: 1px solid #d7d2c0; border-radius: 0.5rem; padding: 0.5rem 0.9rem 0.9rem; margin: 0.6rem 0; background: #fff; }
+  legend { font-weight: 700; padding: 0 0.3rem; }
+  fieldset label { font-weight: 400; display: block; padding: 0.35rem 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .chip { border: 1px solid #d7d2c0; border-radius: 999px; padding: 0.35rem 0.8rem; background: #fbfaf7; margin: 0; min-height: 40px; }
+  textarea { margin: 0.5rem 0; font-size: 0.95rem; }
+  button {
+    font: inherit; font-weight: 700; color: #fff; background: var(--navy); border: 0;
+    border-radius: 0.5rem; padding: 0.8rem 1.2rem; min-height: 48px; width: 100%;
+  }
+  @media (min-width: 600px) { button { width: auto; } }
+</style>
