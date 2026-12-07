@@ -6,6 +6,8 @@ interface Props {
   description?: string;
 }
 const { title, description = 'Iowa AI Education' } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '');
+const isCurrent = (href: string) => path === href || path.startsWith(href + '/');
 const links = [
   { href: '/policymakers', label: 'Policymakers' },
   { href: '/parents', label: 'Parents' },
@@ -25,16 +27,33 @@ const links = [
     <title>{title}</title>
   </head>
   <body>
+    <a class="skip" href="#content">Skip to content</a>
     <NewsletterSignup variant="bar" />
     <nav class="sitenav" aria-label="Main">
       <a class="brand" href="/">Iowa AI Education</a>
-      <ul>
-        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
-      </ul>
+      <details id="menu" open>
+        <summary>Menu</summary>
+        <ul>
+          {links.map((l) => (
+            <li><a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a></li>
+          ))}
+        </ul>
+      </details>
     </nav>
+    <span id="content" tabindex="-1"></span>
     <slot />
     <NewsletterSignup variant="footer" />
     <footer class="wrap sitefooter"><p>Iowa AI Education</p></footer>
+    <script is:inline>
+      // On phones the menu starts folded away; on larger screens it stays open.
+      (function () {
+        var d = document.getElementById('menu');
+        var mq = window.matchMedia('(min-width: 44rem)');
+        function sync() { d.open = mq.matches; }
+        sync();
+        if (mq.addEventListener) mq.addEventListener('change', sync);
+      })();
+    </script>
   </body>
 </html>
 
@@ -51,14 +70,44 @@ const links = [
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     color: var(--ink);
     background: var(--paper);
-    line-height: 1.5;
+    line-height: 1.6;
+    font-size: 1.0625rem;
   }
   .wrap { max-width: 44rem; margin-inline: auto; padding-inline: 1.25rem; }
 
-  .sitenav { max-width: 44rem; margin: 0 auto; padding: 0.75rem 1.25rem 0; }
-  .sitenav .brand { font-weight: 800; color: var(--navy); text-decoration: none; font-size: 1.1rem; }
-  .sitenav ul { list-style: none; margin: 0.4rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
-  .sitenav li a { color: var(--navy); display: inline-block; padding: 0.35rem 0; min-height: 32px; }
+  .skip {
+    position: absolute; left: 0.5rem; top: -4rem; background: var(--navy); color: #fff;
+    padding: 0.6rem 1rem; border-radius: 0.5rem; z-index: 10; text-decoration: none;
+  }
+  .skip:focus { top: 0.5rem; }
+  :focus-visible { outline: 3px solid #1a5fd0; outline-offset: 2px; }
+  a { text-underline-offset: 0.15em; }
+
+  .sitenav { max-width: 44rem; margin: 0 auto; padding: 0.5rem 1.25rem 0; }
+  .sitenav .brand { font-weight: 800; color: var(--navy); text-decoration: none; font-size: 1.15rem; display: inline-block; padding: 0.4rem 0; }
+  .sitenav details { margin: 0.1rem 0 0; }
+  .sitenav summary {
+    cursor: pointer; font-weight: 700; color: var(--navy); min-height: 44px;
+    display: flex; align-items: center; gap: 0.5rem; list-style: none;
+    border: 1px solid #c9c4ae; border-radius: 0.5rem; padding: 0 0.9rem; background: #fff; width: fit-content;
+  }
+  .sitenav summary::-webkit-details-marker { display: none; }
+  .sitenav summary::after { content: "\25BE"; }
+  .sitenav details[open] summary::after { content: "\25B4"; }
+  .sitenav ul { list-style: none; margin: 0.4rem 0 0; padding: 0; display: grid; gap: 0; }
+  .sitenav li a {
+    color: var(--navy); display: block; padding: 0.7rem 0.25rem; min-height: 44px;
+    border-bottom: 1px solid #e3dfd3;
+  }
+  .sitenav li a[aria-current="page"] { font-weight: 800; border-bottom: 3px solid var(--gold); }
+  @media (min-width: 44rem) {
+    .sitenav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; }
+    .sitenav summary { display: none; }
+    .sitenav details { margin: 0; flex: 1 1 100%; }
+    .sitenav ul { display: flex; flex-wrap: wrap; gap: 0.1rem 1.25rem; margin-top: 0; }
+    .sitenav li a { border-bottom: 3px solid transparent; padding: 0.35rem 0; min-height: 40px; }
+    .sitenav li a[aria-current="page"] { border-bottom-color: var(--gold); }
+  }
 
   .eyebrow {
     display: inline-block; text-transform: uppercase; letter-spacing: 0.15em;
