@@ -1,0 +1,108 @@
+---
+import Base from '../../layouts/Base.astro';
+import Prompt from '../../components/Prompt.astro';
+import TryTools from '../../components/TryTools.astro';
+---
+<Base
+  title="Build lesson plans from Iowa's standards · Iowa AI Education"
+  description="How parents and teachers can use AI to turn Iowa's academic standards into a week of lessons."
+>
+  <main class="wrap">
+    <header class="hero">
+      <p class="eyebrow"><a href="/how-to">How to use AI in education</a></p>
+      <h1>Build lesson plans from Iowa's standards</h1>
+      <p class="lede">
+        Give the AI the state's standards and what you know about the learner.
+        It drafts a week of lessons. You adjust it.
+      </p>
+    </header>
+
+    <section class="block">
+      <h2>Why start with the standards</h2>
+      <p>
+        Iowa's academic standards describe what students should know and be
+        able to do at each grade. They are public, so AI can work from the
+        state's own wording instead of guessing. The Department of Education
+        also publishes short Family Guides for each grade in reading and
+        writing, math and science.
+      </p>
+      <p class="source">
+        Sources:
+        <a href="https://educate.iowa.gov/pk-12/standards">Iowa Academic Standards</a>;
+        <a href="https://educate.iowa.gov/pk-12/standards/academics/iowa-academic-standards-family-guides">Iowa Academic Standards Family Guides</a>.
+      </p>
+    </section>
+
+    <section class="block">
+      <h2>Step 1: Tell the AI about the learner</h2>
+      <p>
+        The more it knows, the better the plan fits. Use first names or no
+        names, and leave out private details such as addresses or school
+        records.
+      </p>
+      <Prompt>
+        <p>I'm helping a [grade] student with [subject]. They enjoy [interests]. They find [topic] hard and they're quick at [strength]. Before you suggest anything, ask me up to five questions about them.</p>
+      </Prompt>
+      <p>
+        <strong>Parents:</strong> mention how much time you have each day.
+        <strong>Teachers:</strong> mention class size and the range of levels.
+      </p>
+    </section>
+
+    <section class="block">
+      <h2>Step 2: Paste in the standards</h2>
+      <p>
+        Open the Family Guide or standards for the grade and subject, copy the
+        part you're working on, and paste it in.
+      </p>
+      <Prompt>
+        <p>Here are the Iowa standards for this part of the year: [paste]. Explain in plain English what the student needs to be able to do by the end.</p>
+      </Prompt>
+    </section>
+
+    <section class="block">
+      <h2>Step 3: Ask for a week of lessons</h2>
+      <Prompt>
+        <p>Using those standards and what you know about my student, plan one week. About [15 to 45] minutes a day. Each day: a short goal, an activity that uses their interests, and two questions to check understanding. Use hints and questions rather than giving away answers.</p>
+      </Prompt>
+      <p>
+        <em>An illustration we wrote, not a real conversation:</em> for a
+        third grader who loves baseball and finds fractions hard, a good plan
+        might use batting averages and pizza-slice comparisons to practice
+        comparing fractions, ending each day with two quick questions.
+      </p>
+    </section>
+
+    <section class="block">
+      <h2>Step 4: Adjust as you go</h2>
+      <p>
+        Plans are a draft. After each day, tell the AI what happened and ask it
+        to change the next one.
+      </p>
+      <Prompt>
+        <p>That was too easy, and they finished in ten minutes. Make tomorrow harder, with one challenge question. Keep the baseball theme.</p>
+      </Prompt>
+    </section>
+
+    <section class="block">
+      <h2>Check the work</h2>
+      <p>
+        AI can make mistakes, including wrong facts or a lesson that doesn't
+        match the standard. Compare the plan to the standards you pasted, read
+        any problems and answers yourself, and keep the final say.
+        <strong>Teachers</strong> know their curriculum and district
+        requirements. <strong>Parents</strong> can ask the child's school or
+        the Family Guide if something looks off.
+      </p>
+    </section>
+
+    <TryTools />
+
+    <section class="block">
+      <p class="source">
+        These are our suggestions, not findings from a study.
+        Page last updated December 7, 2026.
+      </p>
+    </section>
+  </main>
+</Base>
