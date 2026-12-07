@@ -1,5 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Card from '../../components/Card.astro';
+import CardGrid from '../../components/CardGrid.astro';
+import Icon from '../../components/Icon.astro';
 ---
 <Base
   title="Where is your child? · Iowa AI Education"
@@ -7,6 +10,7 @@ import Base from '../../layouts/Base.astro';
 >
   <main class="wrap">
     <header class="hero">
+      <div class="hero-icon"><Icon name="flag" size={30} /></div>
       <p class="eyebrow"><a href="/how-to">How to use AI in education</a></p>
       <h1>Where is your child right now?</h1>
       <p class="lede">
@@ -16,20 +20,12 @@ import Base from '../../layouts/Base.astro';
     </header>
 
     <section class="block">
-      <ul class="list">
-        <li>
-          <a href="/how-to/support-struggling"><strong>My child is having a hard time</strong></a>.
-          Steps to support them, how to work with the school, and where to turn.
-        </li>
-        <li>
-          <a href="/how-to/college-ready"><strong>My child is on track</strong></a>.
-          See how prepared they are for what comes next, including college.
-        </li>
-        <li>
-          <a href="/how-to/ready-for-more"><strong>My child is ready for more</strong></a>.
-          Advanced Placement, college courses in high school, and how AI can help prepare.
-        </li>
-      </ul>
+      <CardGrid>
+        <Card href="/how-to/support-struggling" icon="heart" tone="rose" title="My child is having a hard time">Steps to support them, how to work with the school, and where to turn.</Card>
+        <Card href="/how-to/college-ready" icon="check" tone="green" title="My child is on track">See how prepared they are for what comes next, including college.</Card>
+        <Card href="/how-to/ready-for-more" icon="up" tone="gold" title="My child is ready for more">Advanced Placement, college courses in high school, and how AI can help.</Card>
+        <Card href="/how-to/test-prep" icon="test" tone="navy" title="State and national tests">Real practice questions, and how AI can help score and plan.</Card>
+      </CardGrid>
       <p>
         Not sure? Start with
         <a href="/how-to/checking-progress">Checking where your child is</a>.

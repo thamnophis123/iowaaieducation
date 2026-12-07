@@ -1,5 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Collapse from '../../components/Collapse.astro';
+import Icon from '../../components/Icon.astro';
 import Prompt from '../../components/Prompt.astro';
 ---
 <Base
@@ -8,6 +10,7 @@ import Prompt from '../../components/Prompt.astro';
 >
   <main class="wrap">
     <header class="hero">
+      <div class="hero-icon"><Icon name="cap" size={30} /></div>
       <p class="eyebrow"><a href="/how-to">How to use AI in education</a></p>
       <h1>Is your child ready for college?</h1>
       <p class="lede">
@@ -61,7 +64,7 @@ import Prompt from '../../components/Prompt.astro';
     </section>
 
     <section class="block">
-      <h2>Being ready for college courses</h2>
+      <Collapse title="Being ready for college courses">
       <p>
         The ACT publishes College Readiness Benchmarks: the scores that
         suggest a student is likely to do well in first-year college courses.
@@ -82,6 +85,7 @@ import Prompt from '../../components/Prompt.astro';
         matters then is building strong skills year by year. Ask the school
         counselor how and when your child will be tested.
       </p>
+          </Collapse>
     </section>
 
     <section class="block">
@@ -97,7 +101,7 @@ import Prompt from '../../components/Prompt.astro';
     </section>
 
     <section class="block">
-      <h2>Other paths, and getting a head start</h2>
+      <Collapse title="Other paths, and getting a head start">
       <ul class="list">
         <li>
           <strong>Career and technical education.</strong> According to the
@@ -122,6 +126,7 @@ import Prompt from '../../components/Prompt.astro';
         <a href="https://reports.educateiowa.gov/PostSecondaryReadiness/Content/pdf/PRR_2025_State_Summary.pdf">57.8% of the class of 2024 Iowa public high school graduates enrolled in postsecondary education or training in the fall</a>
         (Iowa Postsecondary Readiness Report).
       </p>
+          </Collapse>
     </section>
 
     <section class="block">

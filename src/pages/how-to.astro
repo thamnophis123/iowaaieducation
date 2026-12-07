@@ -1,5 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import CardGrid from '../components/CardGrid.astro';
+import Icon from '../components/Icon.astro';
 ---
 <Base
   title="How to use AI in education · Iowa AI Education"
@@ -7,6 +10,7 @@ import Base from '../layouts/Base.astro';
 >
   <main class="wrap">
     <header class="hero">
+      <div class="hero-icon"><Icon name="bulb" size={30} /></div>
       <p class="eyebrow">For parents and teachers</p>
       <h1>How to use AI in education</h1>
     </header>
@@ -30,16 +34,16 @@ import Base from '../layouts/Base.astro';
 
     <section class="block">
       <h2>The guides</h2>
-      <ul class="list">
-        <li><a href="/how-to/start-here"><strong>Start here: build a prompt for your child</strong></a>. Pick a grade, subject, how it's going and your child's interests. Get a ready-to-use prompt.</li>
-        <li><a href="/how-to/lesson-plans"><strong>Build lesson plans from Iowa's standards</strong></a>. Start here. Turn the state's standards into a week of lessons that fits one learner.</li>
-        <li><a href="/how-to/tutoring-and-practice"><strong>Tutoring and practice</strong></a>. A simple loop to teach a skill so it sticks, with prompts to copy.</li>
-        <li><a href="/how-to/where-is-your-child"><strong>Where is your child right now?</strong></a>. Three doors: having a hard time, on track, or ready for more, plus state and national tests.</li>
-        <li><a href="/how-to/weekly-plan"><strong>Printable weekly plan</strong></a>. A one-page plan to print and check off.</li>
-        <li><a href="/how-to/practice-log"><strong>Practice log</strong></a>. Keep a simple record, saved only on your device.</li>
-        <li><a href="/how-to/checking-progress"><strong>Checking where your child is</strong></a>. How to tell whether they really learned it.</li>
-        <li><a href="/how-to/college-ready"><strong>Is your child ready for college?</strong></a>. What Iowa's universities look at and other paths.</li>
-      </ul>
+      <CardGrid>
+        <Card href="/how-to/start-here" icon="compass" tone="gold" title="Start here">Pick a grade, subject and interests. Get a ready-to-use prompt.</Card>
+        <Card href="/how-to/lesson-plans" icon="book" tone="navy" title="Lesson plans from Iowa's standards">Turn the state's standards into a week of lessons.</Card>
+        <Card href="/how-to/tutoring-and-practice" icon="bulb" tone="green" title="Tutoring and practice">A simple loop to teach a skill so it sticks.</Card>
+        <Card href="/how-to/where-is-your-child" icon="flag" tone="rose" title="Where is your child right now?">Having a hard time, on track, or ready for more.</Card>
+        <Card href="/how-to/checking-progress" icon="check" tone="navy" title="Checking where your child is">How to tell whether they really learned it.</Card>
+        <Card href="/how-to/college-ready" icon="cap" tone="gold" title="Is your child ready for college?">What Iowa's universities look at, and other paths.</Card>
+        <Card href="/how-to/weekly-plan" icon="calendar" tone="green" title="Printable weekly plan">A one-page plan to print and check off.</Card>
+        <Card href="/how-to/practice-log" icon="list" tone="rose" title="Practice log">A simple record, saved only on your device.</Card>
+      </CardGrid>
       <p class="source">
         These guides are our suggestions, not findings from a study. For
         situation-by-situation examples, see the
