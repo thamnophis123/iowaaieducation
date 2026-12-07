@@ -1,0 +1,137 @@
+---
+import Base from '../../layouts/Base.astro';
+import Prompt from '../../components/Prompt.astro';
+import TryTools from '../../components/TryTools.astro';
+---
+<Base
+  title="Checking where your child is · Iowa AI Education"
+  description="How parents and teachers can tell whether a child really learned something, using school results, quick checks with AI, and the teacher."
+>
+  <main class="wrap">
+    <header class="hero">
+      <p class="eyebrow"><a href="/how-to">How to use AI in education</a></p>
+      <h1>Checking where your child is</h1>
+      <p class="lede">
+        How do you know your child really learned it? Three simple checks,
+        and what to do with what you find.
+      </p>
+    </header>
+
+    <section class="block">
+      <h2>The honest test</h2>
+      <p>
+        The best question is: can my child do this a week later, on their
+        own, without help? That's what "really learned it" means. The checks
+        below are all ways of asking it.
+      </p>
+      <p>
+        <strong>Parents:</strong> you're not grading your child. You're
+        finding out what to practice next.
+        <strong>Teachers:</strong> these are quick formative checks, not a
+        replacement for your assessments.
+      </p>
+    </section>
+
+    <section class="block">
+      <h2>Check 1: What the school and the state tell you</h2>
+      <p>
+        Iowa's state test is changing. Iowa LEAD (Learning Expectations and
+        Academic Development) is the state's new summative assessment. Per
+        the state, it was first given in spring 2026 and covers math and
+        English language arts in grades 3 through 11, and science in
+        grades 5, 8 and 11. It replaces the earlier ISASP, and families
+        receive individual student results from their schools.
+      </p>
+      <p>
+        The new test reports four levels: Below, Approaching, Meeting and
+        Exceeding Grade-Level Expectations. Before, there were three:
+        Advanced, Proficient and Not Yet Proficient.
+      </p>
+      <p>
+        If you haven't seen your child's results, ask the school. One test
+        score is one snapshot. It's useful for spotting a subject to look at
+        more closely, but it isn't the whole picture of your child.
+      </p>
+      <p class="source">
+        Source:
+        <a href="https://educate.iowa.gov/pk-12/standards/assessment">Iowa Department of Education, Assessment</a>.
+        The state's page itself is not fully consistent about when ISASP
+        ended, so ask your school which report your child received.
+      </p>
+    </section>
+
+    <section class="block">
+      <h2>Check 2: A quick check at home with AI</h2>
+      <p>
+        An AI tool can find gaps fast. Ask it for a short quiz on a skill,
+        have your child answer from memory, and see what's shaky.
+      </p>
+      <Prompt label="Find the gaps">
+        <p>Give my [grade] child a short check on [topic], based on the Iowa standards for that grade. Ask 6 questions, one at a time, starting easy and getting harder. Wait for each answer. Don't give hints during the check. At the end, tell me in plain words what they know well, what looks shaky, and what to practice next.</p>
+      </Prompt>
+      <Prompt label="Teach it back">
+        <p>Now ask my child to explain [topic] back to you in their own words, as if you were a younger student. Tell them what they got right and gently point out anything missing.</p>
+      </Prompt>
+      <Prompt label="The one-week check">
+        <p>It's been a week since we practiced [topic]. Give a fresh 5-question check with no help from me, and tell me how it went compared to last time.</p>
+      </Prompt>
+      <p>
+        <strong>Be careful with the results.</strong> An AI quiz is informal.
+        It isn't a validated test, and it can make mistakes. Use it to decide
+        what to practice, not to label your child. If the AI's findings
+        surprise you, check with the teacher.
+      </p>
+    </section>
+
+    <section class="block">
+      <h2>Check 3: Talk with the teacher</h2>
+      <p>
+        The teacher sees your child every day. A few good questions:
+      </p>
+      <ul class="list">
+        <li>Which skills is my child solid on, and which need work?</li>
+        <li>What can I practice at home that matches what you're teaching?</li>
+        <li>How will we know when they've got it?</li>
+      </ul>
+      <p>
+        You can also ask AI to help you read a score report. Remove your
+        child's name and other identifying details first.
+      </p>
+      <Prompt label="Make sense of a score report">
+        <p>Here is a test report for a [grade] student, with the name removed: [paste]. Explain in plain words what each result means, what the student does well, and three things to practice at home. Remind me this is one snapshot and to ask the teacher.</p>
+      </Prompt>
+    </section>
+
+    <section class="block">
+      <h2>What to do with what you find</h2>
+      <ul class="list">
+        <li><strong>Shaky on a skill?</strong> Go back to the <a href="/how-to/tutoring-and-practice">tutoring loop</a> for that one skill, in short sessions.</li>
+        <li><strong>Solid?</strong> Move on, or add challenge. Use the <a href="/how-to/start-here">Start here tool</a> and choose "ready for more challenge."</li>
+        <li><strong>Not sure?</strong> Ask the teacher before changing the plan.</li>
+      </ul>
+      <p>
+        <strong>Teachers:</strong> the same prompts work for quick checks at
+        a station or as an exit ticket. Don't enter student names or private
+        details, and follow your district's AI and privacy policy.
+      </p>
+    </section>
+
+    <section class="block">
+      <h2>Looking further ahead</h2>
+      <p>
+        Everything here serves a bigger goal: a child who is ready for
+        whatever the future holds. For some that includes college.
+        <a href="/how-to/college-ready"><strong>Is your child ready for college?</strong></a>
+      </p>
+    </section>
+
+    <TryTools />
+
+    <section class="block">
+      <p class="source">
+        These checks are our suggestions, not a tested program.
+        Page last updated December 7, 2026.
+      </p>
+    </section>
+  </main>
+</Base>
