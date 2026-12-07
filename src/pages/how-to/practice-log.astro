@@ -1,0 +1,139 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base
+  title="Practice log · Iowa AI Education"
+  description="Keep a simple record of practice sessions, saved only in your own browser."
+>
+  <main class="wrap">
+    <header class="hero">
+      <p class="eyebrow"><a href="/how-to">How to use AI in education</a></p>
+      <h1>Practice log</h1>
+      <p class="lede">
+        A simple record of what you practiced and how it went, so you can see
+        progress over time.
+      </p>
+    </header>
+
+    <section class="block">
+      <p class="good">
+        <strong>Private by design.</strong> Your entries are saved only in this
+        browser on this device. They are not sent to us or anyone else. If you
+        clear your browser data or switch devices, they won't come with you.
+        Use first names or nothing at all.
+      </p>
+      <p id="warn" class="warn" hidden>
+        This browser is blocking saving. Entries will disappear when you leave
+        this page. Use "Copy as text" to keep them.
+      </p>
+    </section>
+
+    <form id="logform" class="block" onsubmit="return false">
+      <h2>Add a session</h2>
+      <label for="date">Date</label>
+      <input id="date" type="date">
+      <label for="skill">Skill practiced</label>
+      <input id="skill" type="text" placeholder="For example: fractions" autocomplete="off">
+      <label for="mins">Minutes</label>
+      <select id="mins"><option>5</option><option>10</option><option selected>15</option><option>20</option><option>30</option><option>45</option></select>
+      <fieldset>
+        <legend>How did it go?</legend>
+        <label><input type="radio" name="how" value="Easy"> Easy</label>
+        <label><input type="radio" name="how" value="Okay" checked> Okay</label>
+        <label><input type="radio" name="how" value="Hard"> Hard</label>
+      </fieldset>
+      <label for="note">Notes (optional)</label>
+      <input id="note" type="text" autocomplete="off">
+      <button type="button" id="add">Save this session</button>
+    </form>
+
+    <section class="block">
+      <h2>Your sessions</h2>
+      <p id="summary"></p>
+      <ul id="list" class="entries"></ul>
+      <div class="actions">
+        <button type="button" id="copy" class="secondary">Copy as text</button>
+        <button type="button" id="print" class="secondary">Print</button>
+        <button type="button" id="clear" class="danger">Delete all</button>
+      </div>
+      <p id="status" class="source" role="status"></p>
+    </section>
+
+    <section class="block">
+      <p>
+        See the pattern? If a skill is staying hard, try the
+        <a href="/how-to/tutoring-and-practice">tutoring loop</a> in smaller
+        steps, or talk with the teacher. You can also make a
+        <a href="/how-to/weekly-plan">printable weekly plan</a>.
+      </p>
+      <p class="source">Page last updated December 7, 2026.</p>
+    </section>
+  </main>
+</Base>
+
+<script is:inline>
+  const KEY = 'iae-practice-log-v1';
+  const $ = (id) => document.getElementById(id);
+  let entries = [];
+  let canSave = true;
+  function load() {
+    try { entries = JSON.parse(localStorage.getItem(KEY) || '[]'); if (!Array.isArray(entries)) entries = []; }
+    catch (e) { canSave = false; entries = []; }
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(entries)); }
+    catch (e) { canSave = false; $('warn').hidden = false; }
+  }
+  function esc(t) { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+  function render() {
+    entries.sort((a, b) => b.date.localeCompare(a.date));
+    const total = entries.reduce((n, e) => n + Number(e.mins || 0), 0);
+    $('summary').textContent = entries.length
+      ? entries.length + ' session' + (entries.length === 1 ? '' : 's') + ', ' + total + ' minutes in total.'
+      : 'No sessions yet. Add one above.';
+    $('list').innerHTML = entries.map((e, i) =>
+      '<li><strong>' + esc(e.date) + '</strong> &middot; ' + esc(e.skill || 'Practice') + ' &middot; ' + esc(String(e.mins)) + ' min &middot; ' + esc(e.how) +
+      (e.note ? '<br><span class="n">' + esc(e.note) + '</span>' : '') +
+      ' <button type="button" class="del" data-i="' + i + '" aria-label="Delete this session">Delete</button></li>').join('');
+  }
+  function today() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  $('date').value = today();
+  $('add').addEventListener('click', () => {
+    entries.push({ date: $('date').value || today(), skill: $('skill').value.trim(), mins: $('mins').value, how: document.querySelector('input[name=how]:checked').value, note: $('note').value.trim() });
+    save(); render(); $('skill').value = ''; $('note').value = ''; $('status').textContent = 'Saved on this device.';
+  });
+  $('list').addEventListener('click', (ev) => {
+    const b = ev.target.closest('.del'); if (!b) return;
+    entries.splice(Number(b.dataset.i), 1); save(); render();
+  });
+  $('clear').addEventListener('click', () => {
+    if (!entries.length) return;
+    if (confirm('Delete all sessions from this device?')) { entries = []; save(); render(); $('status').textContent = 'Deleted.'; }
+  });
+  $('copy').addEventListener('click', async () => {
+    const t = entries.map((e) => e.date + ' | ' + (e.skill || 'Practice') + ' | ' + e.mins + ' min | ' + e.how + (e.note ? ' | ' + e.note : '')).join('\n');
+    try { await navigator.clipboard.writeText(t || 'No sessions yet.'); $('status').textContent = 'Copied.'; }
+    catch (e) { $('status').textContent = 'Could not copy. Try Print instead.'; }
+  });
+  $('print').addEventListener('click', () => window.print());
+  load(); if (!canSave) $('warn').hidden = false; render();
+</script>
+
+<style>
+  label { display: block; margin: 0.6rem 0 0.2rem; font-weight: 600; }
+  input[type=text], input[type=date], select { width: 100%; font: inherit; padding: 0.6rem; border: 1px solid #d7d2c0; border-radius: 0.5rem; background: #fff; }
+  fieldset { border: 1px solid #d7d2c0; border-radius: 0.5rem; padding: 0.5rem 0.9rem 0.9rem; margin: 0.8rem 0; background: #fff; }
+  legend { font-weight: 700; padding: 0 0.3rem; }
+  fieldset label { font-weight: 400; padding: 0.35rem 0; }
+  button { font: inherit; font-weight: 700; color: #fff; background: var(--navy); border: 0; border-radius: 0.5rem; padding: 0.8rem 1.2rem; min-height: 48px; width: 100%; }
+  .actions { display: grid; gap: 0.5rem; margin-top: 0.75rem; }
+  .secondary { background: #fff; color: var(--navy); border: 1px solid var(--navy); }
+  .danger { background: #fff; color: #8a1c1c; border: 1px solid #8a1c1c; }
+  .entries { list-style: none; padding: 0; display: grid; gap: 0.5rem; }
+  .entries li { background: #fff; border: 1px solid #d7d2c0; border-radius: 0.5rem; padding: 0.7rem 0.9rem; }
+  .n { color: #444; font-size: 0.95rem; }
+  .del { width: auto; min-height: 40px; padding: 0.3rem 0.8rem; margin-top: 0.4rem; background: #fff; color: #8a1c1c; border: 1px solid #8a1c1c; font-weight: 600; }
+  .good { background: #fff; border-left: 4px solid var(--gold); padding: 0.75rem 1rem; border-radius: 0.5rem; }
+  .warn { background: #fdecea; border-left: 4px solid #8a1c1c; padding: 0.75rem 1rem; border-radius: 0.5rem; }
+  @media (min-width: 600px) { button { width: auto; } .actions { display: flex; } }
+</style>

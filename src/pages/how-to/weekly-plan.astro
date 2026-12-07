@@ -1,0 +1,111 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base
+  title="Printable weekly practice plan · Iowa AI Education"
+  description="Make a one-page weekly practice plan to print and put on the fridge."
+>
+  <main class="wrap">
+    <header class="hero noprint">
+      <p class="eyebrow"><a href="/how-to">How to use AI in education</a></p>
+      <h1>Printable weekly plan</h1>
+      <p class="lede">
+        A simple one-page plan for the week. Fill in the skill, print it, and
+        check off each day. Nothing you type here is saved or sent.
+      </p>
+    </header>
+
+    <form id="planform" class="block noprint" onsubmit="return false">
+      <label for="name">Child's first name (optional)</label>
+      <input id="name" type="text" autocomplete="off">
+      <label for="skill">Skill to work on this week</label>
+      <input id="skill" type="text" placeholder="For example: multiplying by 3 and 4" autocomplete="off">
+      <label for="mins">Minutes per session</label>
+      <select id="mins"><option>10</option><option selected>15</option><option>20</option><option>30</option></select>
+      <fieldset>
+        <legend>Days to practice</legend>
+        <div class="days">
+          <label><input type="checkbox" name="d" value="Mon" checked> Mon</label>
+          <label><input type="checkbox" name="d" value="Tue" checked> Tue</label>
+          <label><input type="checkbox" name="d" value="Wed" checked> Wed</label>
+          <label><input type="checkbox" name="d" value="Thu" checked> Thu</label>
+          <label><input type="checkbox" name="d" value="Fri" checked> Fri</label>
+          <label><input type="checkbox" name="d" value="Sat"> Sat</label>
+          <label><input type="checkbox" name="d" value="Sun"> Sun</label>
+        </div>
+      </fieldset>
+      <button type="button" id="print">Print this plan</button>
+    </form>
+
+    <section class="plan" aria-live="polite">
+      <h2 id="ptitle">Weekly practice plan</h2>
+      <p id="psub"></p>
+      <table>
+        <thead>
+          <tr><th>Day</th><th>Explain</th><th>Try</th><th>Hints</th><th>Review</th><th>How it went</th></tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p class="tip">
+        <strong>The loop:</strong> 1. Explain it simply. 2. Your child tries
+        from memory. 3. Hints, not answers. 4. Quick review of an earlier
+        day's skill. Stop on time, even if it's going well.
+      </p>
+      <p class="tip">Week of: ______________ &nbsp; Notes: ______________________________________</p>
+      <p class="source">iowaaieducation.com &middot; our suggestion, not a tested program.</p>
+    </section>
+
+    <section class="block noprint">
+      <p>
+        Want to keep a running record on this device?
+        <a href="/how-to/practice-log">Try the practice log</a>.
+        Need the right prompt? Use <a href="/how-to/start-here">Start here</a>.
+      </p>
+      <p class="source">Page last updated December 7, 2026.</p>
+    </section>
+  </main>
+</Base>
+
+<script is:inline>
+  const $ = (id) => document.getElementById(id);
+  function render() {
+    const name = $('name').value.trim();
+    const skill = $('skill').value.trim();
+    const days = [...document.querySelectorAll('input[name=d]:checked')].map((e) => e.value);
+    $('ptitle').textContent = name ? name + "'s weekly practice plan" : 'Weekly practice plan';
+    $('psub').textContent = 'Skill: ' + (skill || '______________________') + '  |  ' + $('mins').value + ' minutes per session';
+    const rows = $('rows');
+    rows.innerHTML = '';
+    days.forEach((d) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = '<td><strong>' + d + '</strong></td><td class="box">&#9744;</td><td class="box">&#9744;</td><td class="box">&#9744;</td><td class="box">&#9744;</td><td class="how">Easy &#9744; &nbsp; Okay &#9744; &nbsp; Hard &#9744;</td>';
+      rows.appendChild(tr);
+    });
+  }
+  document.getElementById('planform').addEventListener('input', render);
+  $('print').addEventListener('click', () => window.print());
+  render();
+</script>
+
+<style>
+  label { display: block; margin: 0.6rem 0 0.2rem; font-weight: 600; }
+  input[type=text], select { width: 100%; font: inherit; padding: 0.6rem; border: 1px solid #d7d2c0; border-radius: 0.5rem; background: #fff; }
+  fieldset { border: 1px solid #d7d2c0; border-radius: 0.5rem; padding: 0.5rem 0.9rem 0.9rem; margin: 0.8rem 0; background: #fff; }
+  legend { font-weight: 700; padding: 0 0.3rem; }
+  .days { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .days label { border: 1px solid #d7d2c0; border-radius: 999px; padding: 0.35rem 0.8rem; background: #fbfaf7; margin: 0; min-height: 40px; font-weight: 400; }
+  button { font: inherit; font-weight: 700; color: #fff; background: var(--navy); border: 0; border-radius: 0.5rem; padding: 0.8rem 1.2rem; min-height: 48px; width: 100%; }
+  .plan { background: #fff; border: 1px solid #d7d2c0; border-radius: 0.5rem; padding: 1rem; margin-block: 1rem; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  th, .plan :global(td) { border: 1px solid #c9c4ae; padding: 0.55rem 0.4rem; text-align: center; }
+  th { background: #eef1f6; }
+  .plan :global(.box) { font-size: 1.4rem; }
+  .plan :global(.how) { font-size: 0.85rem; white-space: nowrap; }
+  .tip { font-size: 0.95rem; }
+  @media (min-width: 600px) { button { width: auto; } }
+  @media print {
+    .plan { border: 0; padding: 0; }
+    table { font-size: 1.05rem; }
+    .plan :global(td) { padding-block: 0.9rem; }
+  }
+</style>
