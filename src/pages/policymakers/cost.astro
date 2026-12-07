@@ -1,0 +1,76 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Collapse from '../../components/Collapse.astro';
+import Card from '../../components/Card.astro';
+import CardGrid from '../../components/CardGrid.astro';
+---
+<Base
+  title="Cost · For policymakers · Iowa AI Education"
+  description="Where AI and shared technology could reduce school costs in Iowa, and what we don't know yet."
+>
+  <main class="wrap">
+    <header class="hero">
+      <div class="hero-icon"><Icon name="building" size={30} /></div>
+      <p class="eyebrow"><a href="/policymakers">For policymakers</a></p>
+      <h1>Where could the savings come from?</h1>
+      <p class="lede">
+        AI and shared technology may help Iowa schools spend less. Here is
+        what the evidence supports, and what it does not.
+      </p>
+    </header>
+
+    <section class="block">
+      <h2>The honest starting point</h2>
+      <p>
+        We found no study showing a district that cut its budget while raising
+        results. We have no Iowa cost estimate, and we claim no savings
+        figure. Be wary of anyone who claims it is settled.
+      </p>
+    </section>
+
+    <section class="block">
+      <h2>Three places to look</h2>
+      <h3>Teacher time</h3>
+      <p>
+        Teachers who use AI weekly estimate they save about 5.9 hours a week,
+        roughly six weeks over a school year. These are teachers' own
+        estimates, from a survey of 2,232 public school teachers. Measured
+        savings are smaller: a study in Stanford's evidence review found AI
+        cut lesson-planning time by about 25 minutes a week with no detected
+        drop in lesson quality. Time back is not the same as dollars saved,
+        but it is where the clearest early evidence is. Sources:
+        <a href="https://news.gallup.com/poll/691967/three-teachers-weekly-saving-six-weeks-year.aspx">Gallup and Walton Family Foundation, June 2025</a>;
+        <a href="https://scale.stanford.edu/research-in-action/understanding-evidence-base-ai-k12-education">Stanford SCALE, November 2026</a>.
+      </p>
+      <h3>Tutoring at scale</h3>
+      <p>
+        In a randomized trial, an AI assistant for human tutors cost about $20
+        per tutor per year and raised students' pass rates on lesson
+        check-ups. The AI supported human tutors; it did not replace them.
+        Source:
+        <a href="https://arxiv.org/html/2410.03017">Tutor CoPilot study (preprint)</a>.
+      </p>
+      <h3>Shared technology</h3>
+      <p>
+        Iowa's 325 districts each buy and secure their own technology. Savings
+        from negotiating and protecting it together may come more from better
+        prices and fewer duplicated tools than from fewer staff. We don't
+        know which.
+      </p>
+      <CardGrid>
+        <Card href="/policymakers/shared-it" icon="shield" tone="gold" title="Shared technology for Iowa schools">The proposal, what Iowa already has, and the hard questions.</Card>
+      </CardGrid>
+    </section>
+
+    <section class="block">
+      <Collapse title="What we don't know yet">
+        <ul class="list">
+          <li><strong>Hub cost and staffing:</strong> what an Iowa AI hub needs and who funds it. We have no Iowa cost estimate.</li>
+          <li><strong>Purchasing savings:</strong> statewide purchasing could reduce costs, but we have not found an analysis that puts a number on it.</li>
+          <li><strong>Budget effects:</strong> whether any time savings turn into lower costs, or are spent on other needs.</li>
+        </ul>
+      </Collapse>
+    </section>
+  </main>
+</Base>
