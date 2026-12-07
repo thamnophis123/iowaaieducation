@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import ShareForm from '../components/ShareForm.astro';
+import Collapse from '../components/Collapse.astro';
+import Icon from '../components/Icon.astro';
 ---
 <Base
   title="For policymakers · Iowa AI Education"
@@ -8,6 +10,7 @@ import ShareForm from '../components/ShareForm.astro';
 >
   <main class="wrap">
     <header class="hero">
+      <div class="hero-icon"><Icon name="capitol" size={30} /></div>
       <p class="eyebrow">For policymakers and state government</p>
       <h1>The biggest change in education in generations</h1>
     </header>
@@ -52,7 +55,7 @@ import ShareForm from '../components/ShareForm.astro';
     </section>
 
     <section class="block">
-      <h2>What is not proven yet</h2>
+      <Collapse title="What is not proven yet">
       <p>
         We found no study showing a district that cut its budget while raising
         results. Be wary of anyone who claims it is settled.
@@ -69,6 +72,7 @@ import ShareForm from '../components/ShareForm.astro';
         better on their own afterward. Source for the Stanford findings:
         <a href="https://www.chalkbeat.org/2026/11/13/ai-research-review-shows-tools-help-teachers-more-than-students/">Chalkbeat, November 2026</a>.
       </p>
+          </Collapse>
     </section>
 
     <section class="block">
@@ -220,7 +224,7 @@ import ShareForm from '../components/ShareForm.astro';
     </section>
 
     <section class="block">
-      <h2>What we don't know yet</h2>
+      <Collapse title="What we don't know yet">
       <ul class="list">
         <li><strong>Cost and staffing:</strong> what the hub needs and who funds it. We have no Iowa cost estimate.</li>
         <li><strong>Impact:</strong> whether training changes classroom practice or student outcomes. We found no rigorous studies of state AI hubs.</li>
@@ -233,10 +237,11 @@ import ShareForm from '../components/ShareForm.astro';
         <a href="https://ballotpedia.org/AI_guidance_issued_by_state_departments_of_education">AI guidance issued by state departments of education (Ballotpedia)</a>;
         <a href="https://www.ecs.org/ai-in-education-state-policy-trends/">AI in education: state policy trends (Education Commission of the States)</a>.
       </p>
+          </Collapse>
     </section>
 
     <section class="block">
-      <h2>Iowa snapshot and policy gaps</h2>
+      <Collapse title="Iowa snapshot and policy gaps">
       <p>
         Iowa has taken an incremental path so far. Districts are setting their
         own policies, and the picture varies from place to place.
@@ -258,6 +263,7 @@ import ShareForm from '../components/ShareForm.astro';
         drawn from reviewed submissions from teachers, parents and
         administrators.
       </p>
+          </Collapse>
     </section>
 
     <ShareForm

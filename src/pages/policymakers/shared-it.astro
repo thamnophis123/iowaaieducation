@@ -1,5 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Collapse from '../../components/Collapse.astro';
 ---
 <Base
   title="Shared technology for Iowa schools · Iowa AI Education"
@@ -7,6 +9,7 @@ import Base from '../../layouts/Base.astro';
 >
   <main class="wrap">
     <header class="hero">
+      <div class="hero-icon"><Icon name="shield" size={30} /></div>
       <p class="eyebrow"><a href="/policymakers">For policymakers</a></p>
       <h1>Should Iowa buy and protect school technology together?</h1>
       <p class="lede">
@@ -84,7 +87,7 @@ import Base from '../../layouts/Base.astro';
     </section>
 
     <section class="block">
-      <h2>What other states do</h2>
+      <Collapse title="What other states do">
       <ul class="list">
         <li>
           <strong>Texas</strong> launched a
@@ -115,10 +118,11 @@ import Base from '../../layouts/Base.astro';
       <p class="source">
         These show the model exists. They don't tell us what Iowa would save.
       </p>
+          </Collapse>
     </section>
 
     <section class="block">
-      <h2>Hard questions</h2>
+      <Collapse title="Hard questions">
       <ul class="list">
         <li><strong>Local help still matters.</strong> When a projector dies or a classroom network goes down, someone has to be in the building. Central service may not replace that.</li>
         <li><strong>Local control.</strong> Iowa districts value deciding for themselves. An opt-in service is easier to defend than a mandate.</li>
@@ -127,10 +131,11 @@ import Base from '../../layouts/Base.astro';
           <a href="https://webservices.ncleg.gov/ViewDocSiteFile/81654">no mechanism to track use of statewide contracts</a>
           without auditing individual purchase orders, so savings are hard to prove.</li>
       </ul>
+          </Collapse>
     </section>
 
     <section class="block">
-      <h2>What we don't know yet</h2>
+      <Collapse title="What we don't know yet">
       <ul class="list">
         <li>How much Iowa districts already buy through AEA Purchasing, and how much they negotiate alone.</li>
         <li>What a statewide deal would save. We found no analysis for Iowa, so this page claims no figure.</li>
@@ -138,6 +143,7 @@ import Base from '../../layouts/Base.astro';
         <li>Which of these Iowa districts would actually choose to join.</li>
       </ul>
       <p class="source">Page last updated December 7, 2026.</p>
+          </Collapse>
     </section>
   </main>
 </Base>

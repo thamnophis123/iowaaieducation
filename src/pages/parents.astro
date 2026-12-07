@@ -1,6 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import ShareForm from '../components/ShareForm.astro';
+import Icon from '../components/Icon.astro';
+import Collapse from '../components/Collapse.astro';
+import Card from '../components/Card.astro';
+import CardGrid from '../components/CardGrid.astro';
 ---
 <Base
   title="For parents · Iowa AI Education"
@@ -8,6 +12,7 @@ import ShareForm from '../components/ShareForm.astro';
 >
   <main class="wrap">
     <header class="hero">
+      <div class="hero-icon"><Icon name="home" size={30} /></div>
       <p class="eyebrow">For parents</p>
       <h1>Does AI belong in your child's learning?</h1>
       <p class="lede">
@@ -32,7 +37,7 @@ import ShareForm from '../components/ShareForm.astro';
         <a href="https://edweek.org/technology/students-are-worried-that-ai-will-hurt-their-critical-thinking-skills/2026/03">Education Week, March 2026</a>.
       </p>
 
-      <h3>"AI is causing a cheating epidemic."</h3>
+      <Collapse title={`"AI is causing a cheating epidemic."`}>
       <p>
         Cheating was already common. Stanford researchers have surveyed high
         school students for about 15 years, and 60 to 70 percent report at
@@ -44,7 +49,9 @@ import ShareForm from '../components/ShareForm.astro';
         <a href="https://ed.stanford.edu/news/what-do-ai-chatbots-really-mean-students-and-cheating">Stanford Graduate School of Education, 2023</a>.
       </p>
 
-      <h3>"AI detectors will catch it."</h3>
+      </Collapse>
+
+      <Collapse title={`"AI detectors will catch it."`}>
       <p>
         Not reliably. In a 2023 Stanford study, seven popular detectors were
         tested on 91 essays by non-native English speakers and wrongly flagged
@@ -58,7 +65,9 @@ import ShareForm from '../components/ShareForm.astro';
         <a href="https://www.hepi.ac.uk/2026/08/27/ai-detectors-and-the-fairness-gap-read-the-evidence-before-you-trust-the-score/">Higher Education Policy Institute, August 2026</a>.
       </p>
 
-      <h3>"Parents all want AI out of schools."</h3>
+      </Collapse>
+
+      <Collapse title={`"Parents all want AI out of schools."`}>
       <p>
         Parents are divided, and the answer depends on who asks and how. In a
         September 2026 National Parents Union survey, 77% of parents wanted
@@ -72,7 +81,9 @@ import ShareForm from '../components/ShareForm.astro';
         <a href="https://ifstudies.org/report-brief/artificial-intelligence-and-the-future-of-k-12-education-what-do-parents-want">Institute for Family Studies, November 2026</a>.
       </p>
 
-      <h3>"My child's school has this covered."</h3>
+      </Collapse>
+
+      <Collapse title={`"My child's school has this covered."`}>
       <p>
         Many parents say they haven't heard. In a February 2026 national survey
         of public school parents, reported by Education Week, 47% said their child's school had not shared
@@ -83,7 +94,9 @@ import ShareForm from '../components/ShareForm.astro';
         <a href="https://news.gallup.com/poll/710534/teachers-receive-no-formal-guidance.aspx">Gallup, May 2026</a> (survey of 2,069 public school teachers).
       </p>
 
-      <h3>"How my teen uses AI is their own choice."</h3>
+      </Collapse>
+
+      <Collapse title={`"How my teen uses AI is their own choice."`}>
       <p>
         Parents have more influence than they may think. In a RAND study of 533
         teens matched with their parents, 81% of teens who felt their parents
@@ -93,7 +106,9 @@ import ShareForm from '../components/ShareForm.astro';
         <a href="https://www.rand.org/news/press/2026/11/higher-income-parents-more-likely-to-use-ai-encourage.html">RAND, November 2026</a>.
       </p>
 
-      <h3>"Chatbots and AI companions are harmless for teens."</h3>
+      </Collapse>
+
+      <Collapse title={`"Chatbots and AI companions are harmless for teens."`}>
       <p>
         Common Sense Media, a nonprofit that reviews technology for families,
         rates social AI companion apps "unacceptable" for anyone under 18. It
@@ -105,7 +120,8 @@ import ShareForm from '../components/ShareForm.astro';
         <a href="https://www.commonsensemedia.org/press-releases/common-sense-media-finds-major-ai-chatbots-unsafe-for-teen-mental-health-support">Chatbots and teen mental health, November 2025</a>.
       </p>
 
-      <p class="note">
+      </Collapse>
+<p class="note">
         Have something you've heard that isn't covered here? Tell us in the
         form below and we'll look into it.
       </p>
@@ -119,7 +135,10 @@ import ShareForm from '../components/ShareForm.astro';
         child. The big idea: use it to help your child think, not to finish
         the work for them. The guidance changes with your child's age.
       </p>
-      <p><a href="/parents/using-ai-to-teach">Read the full guide: using AI to teach your kids &rarr;</a></p>
+      <CardGrid>
+        <Card href="/parents/using-ai-to-teach" icon="book" tone="gold" title="Using AI to teach your kids">The full guide, with advice by age.</Card>
+        <Card href="/how-to/start-here" icon="compass" tone="green" title="Start here">Pick a grade and subject and get a ready-to-use prompt.</Card>
+      </CardGrid>
     </section>
 
     <section class="block">

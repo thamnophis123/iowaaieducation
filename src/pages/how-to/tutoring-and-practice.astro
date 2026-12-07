@@ -1,5 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Collapse from '../../components/Collapse.astro';
+import Icon from '../../components/Icon.astro';
 import Prompt from '../../components/Prompt.astro';
 import TryTools from '../../components/TryTools.astro';
 ---
@@ -9,6 +11,7 @@ import TryTools from '../../components/TryTools.astro';
 >
   <main class="wrap">
     <header class="hero">
+      <div class="hero-icon"><Icon name="bulb" size={30} /></div>
       <p class="eyebrow"><a href="/how-to">How to use AI in education</a></p>
       <h1>Tutoring and practice: help it stick</h1>
       <p class="lede">
@@ -123,7 +126,7 @@ import TryTools from '../../components/TryTools.astro';
     </section>
 
     <section class="block">
-      <h2>What the research says</h2>
+      <Collapse title="What the research says">
       <p>
         These findings come from published studies. Where we're suggesting
         something that isn't from a study, we say so.
@@ -170,10 +173,11 @@ import TryTools from '../../components/TryTools.astro';
         We found no study of AI tutoring with Iowa elementary students. The
         loop on this page is our suggestion, built on the findings above.
       </p>
+          </Collapse>
     </section>
 
     <section class="block">
-      <h2>For teachers: where this fits</h2>
+      <Collapse title="For teachers: where this fits">
       <ul class="list">
         <li><strong>Practice stations.</strong> One station uses the tutor prompt while you work with a small group.</li>
         <li><strong>Review and reteach.</strong> Students who missed a skill get a fresh explanation and practice at their own pace.</li>
@@ -184,15 +188,17 @@ import TryTools from '../../components/TryTools.astro';
         <strong>Parents:</strong> your child's teacher may be doing something
         like this. It's worth asking, so home and school practice match.
       </p>
+          </Collapse>
     </section>
 
     <section class="block">
-      <h2>If something goes wrong</h2>
+      <Collapse title="If something goes wrong">
       <ul class="list">
         <li><strong>The AI keeps giving answers.</strong> Paste the Step 0 prompt again.</li>
         <li><strong>The AI says something that seems wrong.</strong> It can make mistakes. Check it against the Iowa Family Guide or ask your child's teacher.</li>
         <li><strong>Your child gets frustrated.</strong> Stop. Try a shorter session tomorrow, or ask the AI to break the step into smaller pieces.</li>
       </ul>
+          </Collapse>
     </section>
 
     <TryTools />

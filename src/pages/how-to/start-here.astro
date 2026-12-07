@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
 import TryTools from '../../components/TryTools.astro';
 
 const grades = [
@@ -25,6 +26,7 @@ const interests = ['Baseball', 'Animals', 'Art', 'Music', 'Building and Legos', 
 >
   <main class="wrap">
     <header class="hero">
+      <div class="hero-icon"><Icon name="compass" size={30} /></div>
       <p class="eyebrow"><a href="/how-to">How to use AI in education</a></p>
       <h1>Start here</h1>
       <p class="lede">

@@ -1,28 +1,31 @@
 ---
 import Base from '../layouts/Base.astro';
 import ShareForm from '../components/ShareForm.astro';
+import Card from '../components/Card.astro';
+import CardGrid from '../components/CardGrid.astro';
+import Illustration from '../components/Illustration.astro';
 
 const doors = [
   {
-    href: '/policymakers',
+    href: '/policymakers', icon: 'capitol', tone: 'navy',
     label: 'Policymakers and state government',
     pitch:
       'A statewide picture of how AI is being used in Iowa schools, the policy gaps, and what other states are doing.',
   },
   {
-    href: '/parents',
+    href: '/parents', icon: 'home', tone: 'gold',
     label: "I'm a parent",
     pitch:
       "Wondering if AI belongs in your child's learning? Find practical ways to use it at home, and honest answers to what you've heard online, including whether it makes kids less capable.",
   },
   {
-    href: '/teachers',
+    href: '/teachers', icon: 'pencil', tone: 'green',
     label: "I'm a teacher",
     pitch:
       "See what's working in Iowa classrooms, what isn't, and share what you've learned so other teachers can benefit.",
   },
   {
-    href: '/administrators',
+    href: '/administrators', icon: 'building', tone: 'rose',
     label: "I'm a district administrator",
     pitch:
       'Learn how to build and roll out an AI policy in your district, with real examples from Iowa schools to learn from.',
@@ -42,20 +45,14 @@ const doors = [
         clear information about AI in education, and a place to share what is
         working and what is not.
       </p>
+      <Illustration />
     </header>
 
     <section class="doors" aria-labelledby="doors-heading">
       <h2 id="doors-heading">Start where you are</h2>
-      <ul>
-        {doors.map((d) => (
-          <li>
-            <a class="door" href={d.href}>
-              <span class="door-label">{d.label}</span>
-              <span class="door-pitch">{d.pitch}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
+      <CardGrid>
+        {doors.map((d) => <Card href={d.href} icon={d.icon} tone={d.tone} title={d.label}>{d.pitch}</Card>)}
+      </CardGrid>
     </section>
 
     <ShareForm />
@@ -63,13 +60,5 @@ const doors = [
 </Base>
 
 <style>
-  .doors { padding-block: 1rem 1.5rem; }
-  .doors ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
-  .door {
-    display: block; padding: 1rem 1.1rem; background: #fff; border: 2px solid var(--navy);
-    border-radius: 0.75rem; color: inherit; text-decoration: none;
-  }
-  .door:hover, .door:focus-visible { background: #f3f6fa; }
-  .door-label { display: block; font-weight: 700; font-size: 1.15rem; color: var(--navy); margin-bottom: 0.25rem; }
-  .door-pitch { display: block; }
+  .doors { padding-block: 1rem 2rem; }
 </style>
