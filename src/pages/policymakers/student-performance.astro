@@ -1,0 +1,74 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Collapse from '../../components/Collapse.astro';
+import Card from '../../components/Card.astro';
+import CardGrid from '../../components/CardGrid.astro';
+---
+<Base
+  title="Student performance · For policymakers · Iowa AI Education"
+  description="What the evidence says about how AI could improve student results, and what is not proven yet."
+>
+  <main class="wrap">
+    <header class="hero">
+      <div class="hero-icon"><Icon name="chart" size={30} /></div>
+      <p class="eyebrow"><a href="/policymakers">For policymakers</a></p>
+      <h1>How could AI lift student results?</h1>
+      <p class="lede">
+        The strongest evidence so far is in two places: giving teachers time
+        back, and extending the reach of tutoring. Here is what we found, and
+        what is not proven yet.
+      </p>
+    </header>
+
+    <section class="block">
+      <h2>What the evidence shows</h2>
+      <p>
+        Rarely has a technology offered a chance to improve educational
+        outcomes while easing costs and workload. The strongest evidence so
+        far is in two places: giving teachers time back, and extending the
+        reach of tutoring.
+      </p>
+      <h3>Teacher time</h3>
+      <ul class="list">
+        <li>Six in 10 U.S. teachers used an AI tool for work in 2024-25. Those using it weekly estimate they save about 5.9 hours a week, roughly six weeks over a school year. These are teachers' own estimates, from a survey of 2,232 public school teachers. Source: <a href="https://news.gallup.com/poll/691967/three-teachers-weekly-saving-six-weeks-year.aspx">Gallup and Walton Family Foundation, June 2025</a>.</li>
+        <li>Measured savings are smaller. A study in Stanford's evidence review found AI cut lesson-planning time by about 25 minutes a week with no detected drop in lesson quality. Source: <a href="https://scale.stanford.edu/research-in-action/understanding-evidence-base-ai-k12-education">Stanford SCALE, November 2026</a>.</li>
+      </ul>
+      <h3>Tutoring at scale</h3>
+      <ul class="list">
+        <li>In a randomized trial, tutors who had an AI assistant raised students' pass rates on lesson check-ups from 62% to 66%, and from 56% to 65% for the lowest-rated tutors. The tool cost about $20 per tutor per year. The AI supported human tutors; it did not replace them. Source: <a href="https://arxiv.org/html/2410.03017">Tutor CoPilot study (preprint)</a>.</li>
+        <li>In an exploratory trial with 165 students in five UK secondary schools, students whose tutors used an AI system with expert supervision did at least as well as students with human tutors alone. Source: <a href="https://arxiv.org/abs/2512.23633">AI tutoring trial in UK classrooms (preprint)</a>.</li>
+        <li>At Harvard, undergraduates in one physics course learned more in less time from a carefully designed AI tutor than from an in-class lesson. This was college students, two lessons, and a tutor the researchers built themselves. Source: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12179260/">Kestin et al., Scientific Reports, 2025</a>.</li>
+      </ul>
+    </section>
+
+    <section class="block">
+      <Collapse title="What is not proven yet" open>
+      <p>
+        We found no study showing a district that cut its budget while raising
+        results. Be wary of anyone who claims it is settled.
+      </p>
+      <ul class="list">
+        <li>Stanford's November 2026 review found only 52 rigorous studies, and just five of the student studies were in U.S. K-12 schools. Most were college-level or preprints that haven't been peer reviewed.</li>
+        <li>How AI is used matters. Students who use AI to produce their work can do worse later without it. Gains appear when the AI gives hints and practice rather than answers, but results are mixed.</li>
+        <li>One teacher-facing AI tool had no overall effect on test scores and lowered achievement for students of lower-performing teachers.</li>
+        <li>An independent audit of 14 research summaries that concluded AI improves learning found serious flaws, including inconsistent definitions of "learning." Source: <a href="https://www.edweek.org/technology/the-research-on-ai-in-education-is-a-mess/2026/11">Education Week, November 2026</a>.</li>
+      </ul>
+      <p>
+        The takeaway is not to wait. It is to test specific tools against
+        clear goals, in Iowa classrooms, and to measure whether students do
+        better on their own afterward. Source for the Stanford findings:
+        <a href="https://www.chalkbeat.org/2026/11/13/ai-research-review-shows-tools-help-teachers-more-than-students/">Chalkbeat, November 2026</a>.
+      </p>
+          </Collapse>
+    </section>
+
+    <section class="block">
+      <h2>Keep going</h2>
+      <CardGrid>
+        <Card href="/policymakers/cost" icon="building" tone="gold" title="Cost">Where could the savings come from?</Card>
+        <Card href="/policymakers" icon="capitol" tone="navy" title="The Iowa AI hub proposal">How Iowa could start, with teacher training first.</Card>
+      </CardGrid>
+    </section>
+  </main>
+</Base>

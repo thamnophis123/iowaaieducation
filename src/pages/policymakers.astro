@@ -20,9 +20,9 @@ import CardGrid from '../components/CardGrid.astro';
         is in the hands of its leaders.
       </p>
       <CardGrid>
-        <Card href="#opportunity" icon="chart" tone="green" title="Student performance">The strongest evidence: teachers' time and tutoring that reaches more students, when AI gives hints and practice, not answers.</Card>
-        <Card href="#evaluation" icon="check" tone="navy" title="Accountability">AI could make results easier to see and compare. That is a possibility, not a documented result. Our proposal would publish findings, even unflattering ones.</Card>
-        <Card href="#shared-tech" icon="building" tone="gold" title="Cost">An opportunity to reduce costs. There is no Iowa figure yet, and we found no district that cut its budget while raising results.</Card>
+        <Card href="/policymakers/student-performance" icon="chart" tone="green" title="Student performance">How could AI lift student results? The best evidence points to tutoring and to giving teachers time back.</Card>
+        <Card href="/policymakers/accountability" icon="check" tone="navy" title="Accountability">What would real accountability look like? Results anyone can see, published even when they are unflattering.</Card>
+        <Card href="/policymakers/cost" icon="building" tone="gold" title="Cost">Where could the savings come from? Nobody has proved it yet. Here is what we do and don't know.</Card>
       </CardGrid>
     </header>
 
@@ -42,48 +42,6 @@ import CardGrid from '../components/CardGrid.astro';
         <a href="https://www.rand.org/pubs/research_reports/RRA4180-1.html">RAND, September 30, 2025</a>.
         These are national figures, not Iowa-specific.
       </p>
-    </section>
-
-    <section class="block" id="opportunity">
-      <h2>The opportunity: better outcomes and lower costs</h2>
-      <p>
-        Rarely has a technology offered a chance to improve educational
-        outcomes while easing costs and workload. The strongest evidence so
-        far is in two places: giving teachers time back, and extending the
-        reach of tutoring.
-      </p>
-      <h3>Teacher time</h3>
-      <ul class="list">
-        <li>Six in 10 U.S. teachers used an AI tool for work in 2024-25. Those using it weekly estimate they save about 5.9 hours a week, roughly six weeks over a school year. These are teachers' own estimates, from a survey of 2,232 public school teachers. Source: <a href="https://news.gallup.com/poll/691967/three-teachers-weekly-saving-six-weeks-year.aspx">Gallup and Walton Family Foundation, June 2025</a>.</li>
-        <li>Measured savings are smaller. A study in Stanford's evidence review found AI cut lesson-planning time by about 25 minutes a week with no detected drop in lesson quality. Source: <a href="https://scale.stanford.edu/research-in-action/understanding-evidence-base-ai-k12-education">Stanford SCALE, November 2026</a>.</li>
-      </ul>
-      <h3>Tutoring at scale</h3>
-      <ul class="list">
-        <li>In a randomized trial, tutors who had an AI assistant raised students' pass rates on lesson check-ups from 62% to 66%, and from 56% to 65% for the lowest-rated tutors. The tool cost about $20 per tutor per year. The AI supported human tutors; it did not replace them. Source: <a href="https://arxiv.org/html/2410.03017">Tutor CoPilot study (preprint)</a>.</li>
-        <li>In an exploratory trial with 165 students in five UK secondary schools, students whose tutors used an AI system with expert supervision did at least as well as students with human tutors alone. Source: <a href="https://arxiv.org/abs/2512.23633">AI tutoring trial in UK classrooms (preprint)</a>.</li>
-        <li>At Harvard, undergraduates in one physics course learned more in less time from a carefully designed AI tutor than from an in-class lesson. This was college students, two lessons, and a tutor the researchers built themselves. Source: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12179260/">Kestin et al., Scientific Reports, 2025</a>.</li>
-      </ul>
-    </section>
-
-    <section class="block">
-      <Collapse title="What is not proven yet">
-      <p>
-        We found no study showing a district that cut its budget while raising
-        results. Be wary of anyone who claims it is settled.
-      </p>
-      <ul class="list">
-        <li>Stanford's November 2026 review found only 52 rigorous studies, and just five of the student studies were in U.S. K-12 schools. Most were college-level or preprints that haven't been peer reviewed.</li>
-        <li>How AI is used matters. Students who use AI to produce their work can do worse later without it. Gains appear when the AI gives hints and practice rather than answers, but results are mixed.</li>
-        <li>One teacher-facing AI tool had no overall effect on test scores and lowered achievement for students of lower-performing teachers.</li>
-        <li>An independent audit of 14 research summaries that concluded AI improves learning found serious flaws, including inconsistent definitions of "learning." Source: <a href="https://www.edweek.org/technology/the-research-on-ai-in-education-is-a-mess/2026/11">Education Week, November 2026</a>.</li>
-      </ul>
-      <p>
-        The takeaway is not to wait. It is to test specific tools against
-        clear goals, in Iowa classrooms, and to measure whether students do
-        better on their own afterward. Source for the Stanford findings:
-        <a href="https://www.chalkbeat.org/2026/11/13/ai-research-review-shows-tools-help-teachers-more-than-students/">Chalkbeat, November 2026</a>.
-      </p>
-          </Collapse>
     </section>
 
     <section class="block">
@@ -182,7 +140,7 @@ import CardGrid from '../components/CardGrid.astro';
       </ul>
     </section>
 
-    <section class="block" id="evaluation">
+    <section class="block">
       <h2>Who decides, and what's protected</h2>
       <p>
         A small central committee keeps the effort on track and makes the
@@ -225,7 +183,7 @@ import CardGrid from '../components/CardGrid.astro';
       </ul>
     </section>
 
-    <section class="block" id="shared-tech">
+    <section class="block">
       <h2>Beyond the hub: shared technology</h2>
       <p>
         A related idea: Iowa's 325 districts each buy and secure their own

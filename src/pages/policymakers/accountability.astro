@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Collapse from '../../components/Collapse.astro';
+import Card from '../../components/Card.astro';
+import CardGrid from '../../components/CardGrid.astro';
+---
+<Base
+  title="Accountability · For policymakers · Iowa AI Education"
+  description="How AI use in Iowa schools could be evaluated openly, with results anyone can see."
+>
+  <main class="wrap">
+    <header class="hero">
+      <div class="hero-icon"><Icon name="check" size={30} /></div>
+      <p class="eyebrow"><a href="/policymakers">For policymakers</a></p>
+      <h1>What would real accountability look like?</h1>
+      <p class="lede">
+        AI could make results easier to see and compare across districts. That
+        is a possibility, not a documented result. Here is what we propose
+        so far.
+      </p>
+    </header>
+
+    <section class="block">
+      <h2>A proposal for open evaluation</h2>
+      <p>
+        After the first round of teacher training, invite volunteer classrooms
+        to take part in a careful evaluation of whether, where and how AI
+        helps, hurts, or makes no difference to student learning. The question
+        is framed neutrally because the research shows it can go either way.
+      </p>
+      <ul class="list">
+        <li><strong>Consent:</strong> voluntary, with parental permission and student assent.</li>
+        <li><strong>Safety first:</strong> no open-ended student chatbot access until the tool has passed safety testing, including multi-turn tests on mental-health topics.</li>
+        <li><strong>Design:</strong> comparison classrooms, outcomes chosen in advance, and an independent evaluator such as a university partner.</li>
+        <li><strong>Transparency:</strong> commit in advance to publishing results even if they are unflattering.</li>
+      </ul>
+    </section>
+
+    <section class="block">
+      <h2>What is protected</h2>
+      <ul class="list">
+        <li>A teacher's own training results go to that teacher. Districts and the state see aggregate results only.</li>
+        <li>Participation never affects grades or teacher evaluations.</li>
+      </ul>
+      <p class="note">
+        This page is still being developed. Have ideas on what accountability
+        should include? Tell us with the form on the
+        <a href="/policymakers">policymakers page</a>.
+      </p>
+    </section>
+  </main>
+</Base>
