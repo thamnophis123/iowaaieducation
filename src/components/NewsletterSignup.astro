@@ -4,9 +4,10 @@ interface Props {
 }
 const { variant = 'bar' } = Astro.props;
 ---
-<form class={`newsletter ${variant}`} data-endpoint="https://iowaaieducation-forms.thamnophis.workers.dev/subscribe" data-success="Thanks for signing up!">
+<form id={variant === 'footer' ? 'signup' : undefined} class={`newsletter ${variant}`} data-endpoint="https://iowaaieducation-forms.thamnophis.workers.dev/subscribe" data-success="Thanks for signing up!">
   <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
   <p class="nl-title">Get Iowa AI Education updates by email</p>
+  {variant === 'bar' && <a class="nl-jump" href="#signup">Get updates by email</a>}
   <div class="nl-row">
     <label class="nl-field">
       <span class="sr">Email address</span>
@@ -64,6 +65,12 @@ const { variant = 'bar' } = Astro.props;
     overflow: hidden;
     clip: rect(0 0 0 0);
     white-space: nowrap;
+  }
+  .nl-jump { display: none; }
+  @media (max-width: 39.99rem) {
+    .bar { padding-block: 0.4rem; }
+    .bar > :not(.nl-jump) { display: none; }
+    .bar .nl-jump { display: block; color: #fff; font-weight: 600; padding: 0.4rem 0; text-align: center; min-height: 44px; line-height: 2; }
   }
   @media (min-width: 40rem) {
     .nl-row { grid-template-columns: 2fr 1.4fr auto; }
