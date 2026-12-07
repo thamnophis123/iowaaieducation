@@ -1,0 +1,208 @@
+---
+import Base from '../../layouts/Base.astro';
+import Prompt from '../../components/Prompt.astro';
+import TryTools from '../../components/TryTools.astro';
+---
+<Base
+  title="Tutoring and practice with AI · Iowa AI Education"
+  description="A simple loop parents and teachers can use to teach a skill with AI so it sticks: explain, try, feedback, come back later."
+>
+  <main class="wrap">
+    <header class="hero">
+      <p class="eyebrow"><a href="/how-to">How to use AI in education</a></p>
+      <h1>Tutoring and practice: help it stick</h1>
+      <p class="lede">
+        You don't need to be a teacher, and you don't need to know AI. You
+        need a simple loop, and the AI can do most of the explaining and
+        quizzing.
+      </p>
+    </header>
+
+    <section class="block">
+      <h2>You don't need to be a teacher</h2>
+      <p>
+        Many parents hold back because they worry they won't know how to
+        teach. Good news: teaching something so it sticks comes down to a few
+        habits, and an AI tutor can carry most of them. Your part is the part
+        only you can do: sitting nearby, noticing when your child is
+        frustrated, and cheering them on.
+      </p>
+      <p>
+        <strong>Teachers:</strong> this is the same loop you already know. The
+        difference is that AI can run it for many students at once, such as at
+        a practice station or in small groups, while you work with others.
+      </p>
+    </section>
+
+    <section class="block">
+      <h2>The loop: four steps</h2>
+      <ol class="list">
+        <li><strong>Explain it simply.</strong> A short explanation, with an example your child cares about.</li>
+        <li><strong>Your child tries.</strong> They answer from memory, without looking back at the explanation.</li>
+        <li><strong>Feedback with hints.</strong> If it's wrong, a hint or a new way of explaining. Not the answer.</li>
+        <li><strong>Come back later.</strong> A few quick questions again tomorrow, in a few days, and in a week.</li>
+      </ol>
+      <p>
+        Each step has a prompt below. Copy it into an AI tool. Not sure which?
+        See "Try it now" at the bottom.
+      </p>
+    </section>
+
+    <section class="block">
+      <h2>Step 0: Set up the tutor (do this first)</h2>
+      <p>
+        An AI left to its own devices will often just hand over answers. This
+        prompt tells it to teach instead. Paste it at the start of every
+        session.
+      </p>
+      <Prompt label="Paste this first">
+        <p>Act as a patient tutor for a [grade] student learning [skill or topic]. Work one small step at a time. Use short sentences. After each explanation, ask one question and wait for my answer. If I'm wrong or stuck, give a hint first, then a different explanation. Only show the full answer if I ask twice. Praise effort, not just correct answers. Keep going until I can do it on my own.</p>
+      </Prompt>
+      <p>
+        If the AI slips into giving answers, paste it again or say "hints
+        only, please."
+      </p>
+    </section>
+
+    <section class="block">
+      <h2>Step 1: Explain it simply</h2>
+      <Prompt>
+        <p>Explain [topic] in simple words for a [grade] student who likes [interest]. Use one short example from their interest. Then ask me one question to see if I understood.</p>
+      </Prompt>
+    </section>
+
+    <section class="block">
+      <h2>Step 2: Your child tries</h2>
+      <p>
+        The key is that the child pulls the answer out of their own head. If
+        they can see the explanation, they're reading, not remembering.
+        Ask them to try first, even if they're unsure.
+      </p>
+      <Prompt>
+        <p>Now quiz me with three questions on what we just covered, one at a time. Wait for my answer each time before moving on. Don't show me answers yet.</p>
+      </Prompt>
+    </section>
+
+    <section class="block">
+      <h2>Step 3: Feedback with hints</h2>
+      <Prompt>
+        <p>I got that one wrong. Don't give me the answer. Give me a hint, or show me a different way to think about it, and let me try again.</p>
+      </Prompt>
+      <p>
+        <strong>Parents:</strong> if your child says "just tell me," that's
+        normal. Encourage one more try with the hint first.
+      </p>
+    </section>
+
+    <section class="block">
+      <h2>Step 4: Come back later</h2>
+      <p>
+        Learning lasts longer when it's revisited after a gap. At the end of
+        a session, ask the AI for a few questions to use later. Then ask them
+        again after a day, a few days, and a week. Those intervals are our
+        suggestion, not a set rule. The research just says to space it out.
+      </p>
+      <Prompt>
+        <p>Give me three short review questions on [topic] to use in a few days. Don't include the answers. I'll come back and answer them from memory. When I do, tell me what I remembered and what to practice.</p>
+      </Prompt>
+    </section>
+
+    <section class="block">
+      <h2>Try this tonight: a first 10-minute session</h2>
+      <ol class="list">
+        <li>Pick one small skill your child is working on. One thing, not a whole unit.</li>
+        <li>Paste the Step 0 prompt, then the Step 1 prompt, with your child sitting next to you.</li>
+        <li>Let your child answer the questions. You can read them aloud or let them type.</li>
+        <li>Stop at ten minutes, even if it's going well. Short and often beats long and rare.</li>
+        <li>Ask for the three review questions and save them for the next day.</li>
+      </ol>
+      <p>
+        To start from the right grade and Iowa's standards, use the
+        <a href="/how-to/start-here">Start here tool</a>.
+      </p>
+    </section>
+
+    <section class="block">
+      <h2>What the research says</h2>
+      <p>
+        These findings come from published studies. Where we're suggesting
+        something that isn't from a study, we say so.
+      </p>
+      <ul class="list">
+        <li>
+          <strong>Quizzing yourself and spreading practice out work well.</strong>
+          A major review of ten study techniques gave practice testing and
+          distributed practice its highest ratings, and found that
+          rereading and highlighting did not consistently boost performance.
+          Source:
+          <a href="https://www.psychologicalscience.org/journals/pspi/1529100612453266/">Dunlosky et al., Psychological Science in the Public Interest, 2013</a>.
+        </li>
+        <li>
+          <strong>A federal practice guide recommends the same ideas.</strong>
+          It recommends spacing learning over time and using quizzing to help
+          students retain what they learn. Source:
+          <a href="https://ies.ed.gov/ncee/WWC/PracticeGuide/1/Published">IES Practice Guide, Organizing Instruction and Study to Improve Student Learning</a>.
+        </li>
+        <li>
+          <strong>How you set up the AI matters.</strong> In a field
+          experiment with nearly 1,000 high school math students in Turkey,
+          students with a ChatGPT-style tool
+          <a href="https://knowledge.wharton.upenn.edu/article/without-guardrails-generative-ai-can-harm-education/">did 48% better during practice</a>
+          but
+          <a href="https://ideas.repec.org/a/nas/journl/v122y2025pe2422633122.html">worse once it was taken away (a 17% drop in grades)</a>.
+          A version built to give hints instead of answers
+          <a href="https://www.psypost.org/unrestricted-generative-ai-harms-high-school-math-learning-by-acting-as-a-crutch/">largely avoided that harm</a>.
+          Source study:
+          <a href="https://papers.ssrn.com/abstract=4895486">Bastani et al., PNAS, 2025</a>.
+          That is why Step 0 asks for hints, not answers.
+        </li>
+        <li>
+          <strong>A carefully designed AI tutor can teach well.</strong> In a
+          randomized trial with Harvard physics students, a custom AI tutor
+          helped them
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12179260/">learn significantly more in less time</a>
+          than an in-class active learning session. Those were college
+          students in one course, so it may not carry over to younger
+          children.
+        </li>
+      </ul>
+      <p class="source">
+        We found no study of AI tutoring with Iowa elementary students. The
+        loop on this page is our suggestion, built on the findings above.
+      </p>
+    </section>
+
+    <section class="block">
+      <h2>For teachers: where this fits</h2>
+      <ul class="list">
+        <li><strong>Practice stations.</strong> One station uses the tutor prompt while you work with a small group.</li>
+        <li><strong>Review and reteach.</strong> Students who missed a skill get a fresh explanation and practice at their own pace.</li>
+        <li><strong>Homework with hints.</strong> Share the Step 0 prompt so home practice teaches rather than gives answers.</li>
+        <li><strong>Protect students.</strong> Don't enter names or private details, and check your district's AI and privacy policy before students use a tool.</li>
+      </ul>
+      <p>
+        <strong>Parents:</strong> your child's teacher may be doing something
+        like this. It's worth asking, so home and school practice match.
+      </p>
+    </section>
+
+    <section class="block">
+      <h2>If something goes wrong</h2>
+      <ul class="list">
+        <li><strong>The AI keeps giving answers.</strong> Paste the Step 0 prompt again.</li>
+        <li><strong>The AI says something that seems wrong.</strong> It can make mistakes. Check it against the Iowa Family Guide or ask your child's teacher.</li>
+        <li><strong>Your child gets frustrated.</strong> Stop. Try a shorter session tomorrow, or ask the AI to break the step into smaller pieces.</li>
+      </ul>
+    </section>
+
+    <TryTools />
+
+    <section class="block">
+      <p>
+        Next in this section: how to tell whether your child really learned it.
+        That guide is planned and not posted yet.
+      </p>
+      <p class="source">Page last updated December 7, 2026.</p>
+    </section>
+  </main>
+</Base>
