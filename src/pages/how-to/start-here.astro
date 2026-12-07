@@ -14,8 +14,8 @@ const grades = [
   ['8th grade', '8th grade', 12211],
   ['High school (grades 9 to 12)', 'high school', 12212],
 ];
-const guides = grades.map(([label, name, id]) => ({
-  label, name, url: `https://educate.iowa.gov/media/${id}/download?inline`,
+const guides = grades.map(([label, name, id], i) => ({
+  label, name, slug: ['kindergarten','1st-grade','2nd-grade','3rd-grade','4th-grade','5th-grade','6th-grade','7th-grade','8th-grade','high-school'][i], url: `https://educate.iowa.gov/media/${id}/download?inline`,
 }));
 const interests = ['Baseball', 'Animals', 'Art', 'Music', 'Building and Legos', 'Space', 'Cooking', 'Video games', 'Cars and trucks', 'Dinosaurs', 'Sports', 'Stories and books'];
 ---
@@ -29,7 +29,7 @@ const interests = ['Baseball', 'Animals', 'Art', 'Music', 'Building and Legos', 
       <h1>Start here</h1>
       <p class="lede">
         Answer a few questions. You get a ready-to-use prompt to copy into an
-        AI tool. Nothing you pick is saved or sent anywhere.
+        AI tool. It takes about a minute. Nothing you pick is saved.
       </p>
     </header>
 
@@ -88,11 +88,21 @@ const interests = ['Baseball', 'Animals', 'Art', 'Music', 'Building and Legos', 
 
     <section class="block" aria-live="polite">
       <h2>Your prompt</h2>
-      <p>
-        Open the <a id="guide" href={guides[0].url} rel="noopener">Iowa Family Guide</a>
-        for this grade, copy the part for your subject, and paste it where the
-        prompt says. Then copy the prompt into an AI tool.
+      <p class="good">
+        <strong>Here's what you're about to do.</strong> This prompt already
+        contains what Iowa expects students to learn in this grade and
+        subject, taken from the state's own
+        <a id="guide" href={guides[0].url} rel="noopener">Family Guide</a>.
+        The lessons you get back are built on those standards. They can move
+        at your child's pace: faster where they're ready, slower where they
+        need it, so they spend their time on what they need to learn and are
+        ready for the next step.
       </p>
+      <ol class="list">
+        <li>Tap <strong>Copy the prompt</strong>.</li>
+        <li>Open Claude, ChatGPT or Grok below and paste it in.</li>
+        <li>Tell it how the first lesson went. It adjusts.</li>
+      </ol>
       <textarea id="out" readonly rows="14"></textarea>
       <button id="copy" type="button">Copy the prompt</button>
       <p id="status" class="source" role="status"></p>
@@ -124,7 +134,18 @@ const interests = ['Baseball', 'Animals', 'Art', 'Music', 'Building and Legos', 
     hard: 'They find this hard. Use small steps, plenty of encouragement, and break each idea into pieces.',
     more: 'They are ready for more challenge. Go deeper, add harder problems, and move faster.',
   };
-  function build() {
+  const cache = {};
+  async function loadStandards(g) {
+    if (cache[g.slug]) return cache[g.slug];
+    try {
+      const r = await fetch('/standards/' + g.slug + '.json');
+      if (!r.ok) throw new Error('bad');
+      cache[g.slug] = await r.json();
+    } catch (e) { cache[g.slug] = null; }
+    return cache[g.slug];
+  }
+  const keyOf = (subject) => subject.startsWith('math') ? 'math' : subject.startsWith('science') ? 'science' : 'ela';
+  async function build() {
     const g = guides[Number($('grade').value)];
     const subject = $('subject').value;
     const level = document.querySelector('input[name=level]:checked').value;
@@ -132,12 +153,14 @@ const interests = ['Baseball', 'Animals', 'Art', 'Music', 'Building and Legos', 
     const other = $('other').value.trim();
     if (other) picks.push(other);
     const interests = picks.length ? 'They enjoy ' + picks.join(', ') + '. Use these to make the lessons interesting.' : 'Ask me what they enjoy and use it to make the lessons interesting.';
+    const std = await loadStandards(g);
+    const body = std ? std[keyOf(subject)] : '[PASTE THE ' + subject.toUpperCase() + ' SECTION HERE. Guide: ' + g.url + ']';
     const text =
 `I'm helping my child with ${subject} in ${g.name}. ${levelText[level]} ${interests}
 
-Please base everything on the Iowa Academic Standards for ${g.name}. Here is the part of the Iowa Family Guide for this grade:
+Please base everything on the Iowa Academic Standards for ${g.name}. Below is the ${subject} section of the Iowa Department of Education's ${g.name} Family Guide (${g.url}):
 
-[PASTE THE ${subject.toUpperCase()} SECTION HERE. Guide: ${g.url}]
+${body}
 
 First, explain in plain English what my child needs to be able to do this year. Then plan one week of lessons, about ${$('minutes').value} minutes a day. Each day: a short goal, an activity that uses their interests, and two questions to check understanding. Use hints and questions instead of giving away answers. At the end of each day I'll tell you how it went, and you'll adjust the next day to fit.`;
     $('out').value = text;
@@ -162,6 +185,7 @@ First, explain in plain English what my child needs to be able to do this year. 
   .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
   .chip { border: 1px solid #d7d2c0; border-radius: 999px; padding: 0.35rem 0.8rem; background: #fbfaf7; margin: 0; min-height: 40px; }
   textarea { margin: 0.5rem 0; font-size: 0.95rem; }
+  .good { background: #fff; border-left: 4px solid var(--gold); padding: 0.75rem 1rem; border-radius: 0.5rem; }
   button {
     font: inherit; font-weight: 700; color: #fff; background: var(--navy); border: 0;
     border-radius: 0.5rem; padding: 0.8rem 1.2rem; min-height: 48px; width: 100%;
