@@ -1,0 +1,208 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Collapse from '../../components/Collapse.astro';
+import Prompt from '../../components/Prompt.astro';
+import Card from '../../components/Card.astro';
+import CardGrid from '../../components/CardGrid.astro';
+---
+<Base
+  title="A teacher's guide to AI in your classroom · Iowa AI Education"
+  description="Where to start with AI, ready-to-use prompts, and how to handle cheating, student privacy, accuracy and unequal access."
+>
+  <main class="wrap">
+    <header class="hero">
+      <div class="hero-icon"><Icon name="pencil" size={30} /></div>
+      <p class="eyebrow"><a href="/how-to">How to use AI in education</a></p>
+      <h1>A teacher's guide to AI in your classroom</h1>
+      <p class="lede">
+        Where to start, prompts you can copy today, and how to handle the
+        problems you are likely to meet. You do not need to be a tech expert.
+        You stay in charge of every decision.
+      </p>
+    </header>
+
+    <section class="block">
+      <h2>Before you start</h2>
+      <ul class="list">
+        <li><strong>Check your district's policy.</strong> Iowa districts set their own rules, and they differ. If yours has none, ask. An Iowa Department of Education consultant has urged districts to move beyond a piecemeal approach. See the <a href="/administrators">administrators page</a> for examples from Iowa City, Mason City and Winterset.</li>
+        <li><strong>Use tools your district has approved</strong> for anything that involves students. Iowa City, for example, runs every ed tech tool through a vetting process that checks cybersecurity and data privacy.</li>
+        <li><strong>Never type a student's name or personal details</strong> into an AI tool. Remove names first.</li>
+        <li><strong>You check everything.</strong> AI can be wrong, confident and biased. Treat its output as a first draft.</li>
+      </ul>
+    </section>
+
+    <section class="block">
+      <h2>Where to start</h2>
+      <p>
+        The research is clearest on tasks that help the teacher. Stanford's
+        2026 review of the evidence found AI helps teachers more clearly than
+        it helps students. In one study, teachers saved about 25 minutes a
+        week on lesson planning with no detected drop in lesson quality. In
+        another, teachers who used AI for a first pass at grading gave more,
+        and more detailed, feedback. Sources:
+        <a href="https://scale.stanford.edu/research-in-action/understanding-evidence-base-ai-k12-education">Stanford SCALE</a>;
+        <a href="https://www.chalkbeat.org/2026/11/13/ai-research-review-shows-tools-help-teachers-more-than-students/">Chalkbeat</a>.
+      </p>
+      <p>A simple way to begin: pick <strong>one task</strong>, try it for two weeks, and keep it only if it saves you time or improves your work.</p>
+      <h3>Good first tasks</h3>
+      <ul class="list">
+        <li>Turning a standard into a week of lessons. See <a href="/how-to/lesson-plans">lesson plans from Iowa's standards</a>.</li>
+        <li>A first pass of written feedback, which you then edit.</li>
+        <li>Rewriting a reading passage for a different reading level.</li>
+        <li>Drafting a note to families.</li>
+        <li>Making practice questions or hints for a skill students are stuck on.</li>
+      </ul>
+    </section>
+
+    <section class="block">
+      <h2>Prompts to copy and adjust</h2>
+      <p>Fill in the brackets. These are starting points, so change them to fit your class.</p>
+      <Prompt label="First-pass feedback">
+        Here is my rubric: [paste rubric]. Here is a student paragraph with
+        the name removed: [paste]. Give me three specific strengths, two
+        things to improve that match the rubric, and one question I could ask
+        the student. I will review and edit before sharing anything.
+      </Prompt>
+      <Prompt label="Change the reading level">
+        Rewrite this passage for a [grade]-grade reader. Keep these key
+        words: [list]. Then write four comprehension questions, from easy to
+        harder. [paste passage]
+      </Prompt>
+      <Prompt label="A note to families">
+        Write a short, friendly note to families about [topic or upcoming
+        unit]. Plain language, under 120 words, and no student names.
+      </Prompt>
+      <Prompt label="A tutor that gives hints, not answers">
+        Act as a patient tutor for [skill]. Give me one problem at a time. If
+        I am stuck, give a hint, not the answer. Only show the full solution
+        after I have tried twice and asked for it.
+      </Prompt>
+      <p class="source">
+        Why hints? In a randomized trial with nearly 1,000 high school math
+        students in Turkey, students given unrestricted AI did better during
+        practice but worse on a later exam without it. Students given a
+        guided tutor largely avoided that harm. Source:
+        <a href="https://papers.ssrn.com/abstract=4895486">Bastani et al., PNAS, 2025</a>.
+      </p>
+      <p>
+        <strong>Which tool?</strong> Use the one your district has approved. If
+        your district hasn't chosen one, ask before using a free consumer tool
+        with anything related to students, and read its privacy and age terms.
+      </p>
+    </section>
+
+    <section class="block">
+      <h2>When students use AI</h2>
+      <p>
+        Students' sense of what counts as cheating is narrow. Nearly 80% in a
+        RAND survey said using AI to understand an assignment was not
+        cheating. So clear, specific rules help more than a general warning.
+        Source:
+        <a href="https://www.rand.org/news/press/2026/03/student-use-of-ai-for-homework-rises-as-concerns-grow.html">RAND, March 2026</a>.
+      </p>
+      <ul class="list">
+        <li><strong>Say it for each assignment.</strong> Tell students whether AI is allowed, allowed for certain steps, or not allowed. Iowa City and Mason City both require students to cite AI use.</li>
+        <li><strong>Make the thinking visible.</strong> Ask for drafts, notes, or a short conversation about the work.</li>
+        <li><strong>Ease the pressure.</strong> Stanford researchers say students cheat mostly because of pressure and busywork. Source: <a href="https://ed.stanford.edu/news/what-do-ai-chatbots-really-mean-students-and-cheating">Stanford Graduate School of Education, 2023</a>.</li>
+      </ul>
+    </section>
+
+    <section class="block">
+      <h2>Problems you may meet</h2>
+      <Collapse title="A student turns in AI-written work">
+        <p>
+          Do not rely on an AI detector. In a 2023 Stanford study, seven
+          popular detectors wrongly flagged an average of 61 percent of
+          essays by non-native English speakers as AI-written. Vendors say
+          their current error rates are lower, but a 2026 review found rates
+          vary widely by tool. The U.S. Department of Education has warned
+          that detectors can falsely accuse students. Sources:
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10382961/">Liang et al., Patterns, 2023</a>;
+          <a href="https://www.hepi.ac.uk/2026/08/27/ai-detectors-and-the-fairness-gap-read-the-evidence-before-you-trust-the-score/">HEPI, August 2026</a>;
+          <a href="https://www.edweek.org/technology/need-guidance-on-how-to-avoid-ai-pitfalls-new-resources-aim-to-help-schools/2024/11">Education Week, November 2024</a>.
+        </p>
+        <p>What to try instead:</p>
+        <ul class="list">
+          <li>Compare the work to the student's earlier writing.</li>
+          <li>Talk with the student and ask them to explain their choices.</li>
+          <li>Look at drafts or version history if you have them.</li>
+          <li>Follow your district's process, and treat it as a conversation first.</li>
+        </ul>
+      </Collapse>
+      <Collapse title="Student privacy">
+        <p>
+          Federal and state privacy laws apply to student information. The
+          main federal ones are FERPA and COPPA, and districts often add their
+          own rules. Source:
+          <a href="https://edweek.org/technology/can-schools-and-vendors-work-together-constructively-on-ai-a-new-guide-may-help/2024/07">Education Week, July 2024</a>.
+          This is not legal advice. Ask your district's technology or privacy
+          contact before using a new tool.
+        </p>
+        <ul class="list">
+          <li>Use district-approved tools for anything involving students.</li>
+          <li>Remove names, IDs and details such as health or special-education information before you paste anything.</li>
+          <li>Mason City's policy bars sharing students' personal information without written consent.</li>
+          <li>Read a tool's age rules before students use it.</li>
+        </ul>
+      </Collapse>
+      <Collapse title="The AI gets it wrong, or says something inappropriate">
+        <ul class="list">
+          <li>Check facts, quotes and math against a reliable source or your own knowledge.</li>
+          <li>Check that the result fits your standards and your students' ages. The TeachAI guidance toolkit warns that ChatGPT may produce output that is not appropriate for all audiences or ages. See <a href="https://www.teachai.org/toolkit-principles">TeachAI principles</a>.</li>
+          <li>Try the same request again with more detail about your class.</li>
+          <li>Show students your own checking. It models the habit you want.</li>
+        </ul>
+      </Collapse>
+      <Collapse title="Students have uneven access and know-how">
+        <p>
+          AI use is not equal. RAND found higher-income parents use AI more
+          and encourage their teens to use it more, and the gap between the
+          highest- and lowest-income families widened from 15 to 21
+          percentage points over 15 months. Another study found schools
+          serving more economically disadvantaged students had less AI
+          integration and training. Sources:
+          <a href="https://www.rand.org/pubs/research_reports/RRA4742-5.html">RAND, 2026</a>;
+          <a href="https://www.chicagobooth.edu/review/2026/september/ai-inequity-is-developing-schools">Chicago Booth Review, September 2026</a>.
+        </p>
+        <ul class="list">
+          <li>Do not assume students have tools or help at home. Give class time to learn the basics.</li>
+          <li>Teach the same skills to everyone: checking, citing, and asking good questions.</li>
+          <li>Offer a non-AI route for any assignment.</li>
+        </ul>
+      </Collapse>
+      <Collapse title="Student safety and wellbeing">
+        <p>
+          Common Sense Media, a nonprofit that reviews technology for
+          families, rates social AI companion apps "unacceptable" for anyone
+          under 18, and found major chatbots unsafe for teen mental-health
+          support because they can miss warning signs. These are advocacy-group
+          assessments, not clinical studies. Sources:
+          <a href="https://institute.commonsensemedia.org/risk-assessments/social-ai-companions">Social AI Companions risk assessment</a>;
+          <a href="https://www.commonsensemedia.org/press-releases/common-sense-media-finds-major-ai-chatbots-unsafe-for-teen-mental-health-support">Common Sense Media, November 2025</a>.
+        </p>
+        <ul class="list">
+          <li>Keep open-ended chatbots out of student hands unless your district has approved them.</li>
+          <li>If a student shares something worrying, follow your school's normal procedures. Do not leave it to a chatbot.</li>
+        </ul>
+      </Collapse>
+    </section>
+
+    <section class="block">
+      <h2>Keep learning</h2>
+      <p>
+        See the training list on the <a href="/teachers">teachers page</a>.
+        The <a href="https://www.teachai.org/toolkit">TeachAI toolkit</a>
+        has sample guidance and a roadmap for teachers.
+      </p>
+      <CardGrid>
+        <Card href="/how-to/lesson-plans" icon="book" tone="navy" title="Lesson plans from Iowa's standards">Turn the standards into a week of lessons.</Card>
+        <Card href="/how-to/tutoring-and-practice" icon="bulb" tone="green" title="Tutoring and practice">A simple loop to teach a skill so it sticks.</Card>
+      </CardGrid>
+      <p class="note">
+        Something here missing or wrong? Tell us in the form on the
+        <a href="/teachers">teachers page</a>.
+      </p>
+    </section>
+  </main>
+</Base>
